@@ -1,0 +1,2368 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="catwithtudou's blog: technical notes on server engineering and applied LLM technologies, plus periodic reflections on life, work, and technical practice.">
+      
+      
+        <meta name="author" content="catwithtudou️">
+      
+      
+        <link rel="canonical" href="https://zhengyua.cn/new_blog/blog/2026/12/17/%E4%BB%8E-codex-skydive-%E7%9C%8B%E6%A1%8C%E9%9D%A2-computer-use/">
+      
+      
+        <link rel="prev" href="../../14/%E4%B8%8D%E7%9F%A5%E9%81%93%E8%AF%A5%E8%AF%B4%E4%BA%9B%E4%BB%80%E4%B9%88-2611%E6%9C%88%E6%80%BB%E7%BB%93/">
+      
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../../../assets/logo.jpeg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.2">
+    
+    
+      
+        <title>从 Codex Skydive 看桌面 Computer Use - catwithtudou️🌦️</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.d7758b05.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/home.css?v=20261012">
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/updates.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/fonts/material-icons.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/backdrop.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/shift-away.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/scale.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/light.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/tippy.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/core/core.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-WZVK8HDP5T"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-WZVK8HDP5T",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-WZVK8HDP5T",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#从-codex-skydive-看桌面-computer-use" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="catwithtudou️🌦️" class="md-header__button md-logo" aria-label="catwithtudou️🌦️" data-md-component="logo">
+      
+  <img src="../../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            catwithtudou️🌦️
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              从 Codex Skydive 看桌面 Computer Use
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/catwithtudou" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    catwithtudou
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+    
+  
+  🌦️Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../../" class="md-tabs__link">
+          
+  
+    
+  
+  📌MainPage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../updates/" class="md-tabs__link">
+        
+  
+    
+  
+  🆕Recently Updated
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../language/" class="md-tabs__link">
+          
+  
+    
+  
+  Language
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../algorithms/" class="md-tabs__link">
+          
+  
+    
+  
+  Algorithms
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../os/" class="md-tabs__link">
+          
+  
+    
+  
+  OS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../network/" class="md-tabs__link">
+          
+  
+    
+  
+  Network
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../ds/" class="md-tabs__link">
+          
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../architecture/" class="md-tabs__link">
+          
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../middleware/" class="md-tabs__link">
+          
+  
+    
+  
+  Middleware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../project/" class="md-tabs__link">
+          
+  
+    
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../common/01-100_tips/" class="md-tabs__link">
+          
+  
+    
+  
+  Common
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="catwithtudou️🌦️" class="md-nav__button md-logo" aria-label="catwithtudou️🌦️" data-md-component="logo">
+      
+  <img src="../../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    catwithtudou️🌦️
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/catwithtudou" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    catwithtudou
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    🌦️Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    📌MainPage
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            📌MainPage
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../me/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    🌦️Me
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    🔗Tags
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    📁Archive
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            📁Archive
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2026
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2025/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2025
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2024/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2024
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2022/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2022
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    🗂️Categories
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            🗂️Categories
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/aigc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    aigc
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/monthly-review/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    monthly review
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/network/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    network
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/os/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    os
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/server/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    server
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/%E6%97%A5%E5%B8%B8%E7%94%9F%E6%B4%BB/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    日常生活
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../updates/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    🆕Recently Updated
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../language/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Language
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../algorithms/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Algorithms
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../os/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    OS
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../network/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Network
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../ds/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    DS
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../architecture/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Architecture
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../middleware/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Middleware
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../project/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Project
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../common/01-100_tips/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Common
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-insight" class="md-nav__link">
+    <span class="md-ellipsis">
+      0. Insight
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-传输层怎么做到随叫随连边看边动" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 传输层：怎么做到“随叫随连、边看边动”
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-感知层多显示器怎么既看得清小字又省流量" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 感知层：多显示器怎么既看得清小字，又省流量
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 感知层：多显示器怎么既看得清小字，又省流量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-视频画面主屏留高清副屏缩成侧边小图" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 视频画面：主屏留高清，副屏缩成侧边小图
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-界面结构无障碍控件树精简后只传变化量diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 界面结构：无障碍控件树精简后只传变化量（Diff）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-桌面端和浏览器端共用同一份树处理代码" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 桌面端和浏览器端共用同一份树处理代码
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-并发防错画面变了旧指令刚到怎么办" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 并发防错：画面变了，旧指令刚到怎么办
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 并发防错：画面变了，旧指令刚到怎么办">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-第一层每帧画面打上本地采集时间服务端原样带回" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 第一层：每帧画面打上本地采集时间，服务端原样带回
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-第二层切屏和重连时核对版本号过期动作直接丢掉" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 第二层：切屏和重连时核对版本号，过期动作直接丢掉
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-第三层双光标分开画用户一动键鼠本地先松手再清云端队列" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 第三层：双光标分开画；用户一动键鼠，本地先松手、再清云端队列
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-进程与存储权限拆分与本地存储" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 进程与存储：权限拆分与本地存储
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 进程与存储：权限拆分与本地存储">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-拆成三个进程不把高危权限和常驻唤醒塞进-electron" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 拆成三个进程，不把高危权限和常驻唤醒塞进 Electron
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-状态和历史截图先存本地云端要翻旧账再分片拉取" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 状态和历史截图先存本地，云端要翻旧账再分片拉取
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-局限与经验" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 局限与经验
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#参考" class="md-nav__link">
+    <span class="md-ellipsis">
+      参考
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../../" class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"/></svg>
+                        <time datetime="2026-12-17 00:00:00+00:00" class="md-ellipsis">Thursday, December 17, 2026</time>
+                      </div>
+                    </li>
+                    
+                    
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 3v15h3V3zm3 2 4 13 3-1-4-13zM5 5v13h3V5zM3 19v2h18v-2z"/></svg>
+                          <span class="md-ellipsis">
+                            in
+                            
+                              <a href="../../../../category/aigc/">aigc</a></span>
+                        </div>
+                      </li>
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
+                          <span class="md-ellipsis">
+                            
+                              4 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+  
+
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+        <a href="../../../../tags/#tag:agent" class="md-tag">agent</a>
+      
+    
+      
+      
+      
+        <a href="../../../../tags/#tag:aigc" class="md-tag">aigc</a>
+      
+    
+      
+      
+      
+        <a href="../../../../tags/#tag:codex" class="md-tag">codex</a>
+      
+    
+      
+      
+      
+        <a href="../../../../tags/#tag:computer-use" class="md-tag">computer-use</a>
+      
+    
+      
+      
+      
+        <a href="../../../../tags/#tag:llm" class="md-tag">llm</a>
+      
+    
+  </nav>
+
+
+  
+  
+
+
+<h1 id="从-codex-skydive-看桌面-computer-use">从 Codex Skydive 看桌面 Computer Use<a class="headerlink" href="#从-codex-skydive-看桌面-computer-use" title="Permanent link">&para;</a></h1>
+<h2 id="0-insight">0. Insight<a class="headerlink" href="#0-insight" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>桌面操作 Agent 难用，往往不是视觉模型点不准，而是“走一步、停一步”的截屏模式撑不住</strong>
+  截一张图、等模型算完、点一下再截下一张，这套流程默认模型思考时桌面不会动；
+  放到多屏和人机共用的真实桌面里，往返延迟累加和抢鼠标很快会暴露出来</li>
+<li><strong>工程上的解法，是按“视频通话客户端”的标准重做整条链路</strong>
+  以 Codex 桌面端内置组件 <code>Skydive</code> 为例
+  用 WebRTC 把画面、语音和控制指令放进同一条长连接，并提前领好连接票据存在本地，尽量省掉唤醒后的等待</li>
+<li><strong>画面和界面信息分开传：主屏看高清，副屏看小图，控件树只传变化量</strong>
+  鼠标所在的主屏保留高清大图，副屏缩成一列小图贴在侧边，模型点一下小图就能切屏；
+  系统无障碍控件树精简后只传 Diff，桌面端和浏览器端共用同一份代码</li>
+<li><strong>改成实时流后，最麻烦的是“画面已经变了，旧画面算出的动作才刚到”</strong>
+  这个问题靠写 Prompt 提醒模型没用，只能在本地客户端做三层防错：
+  每帧打本地时间戳并原样带回、切屏和重连校验版本号丢弃过期动作、用户一动键鼠本地先松手再发 <code>NACK</code> 清空云端队列</li>
+<li><strong>高危系统权限、轻量唤醒和历史大文件要拆开管理</strong>
+  Electron 主应用、沙盒热键助手和无沙盒原生引擎拆成三个进程；
+  状态、任务笔记和历史截图音频先存本地 SQLite，云端需要翻旧记录时再按需分片拉取</li>
+</ul>
+<p><img loading="lazy" alt="桌面 Computer Use 的两种实现思路：回合制截屏 vs 实时流式协作" src="https://img.zhengyua.cn/image20261217142044489.svg?image" /></p>
+<p>最近看到对 Codex 桌面端内置组件 <code>Skydive</code> 做的一篇本地产物拆解（见文末参考）。</p>
+<p>抛开具体的逆向符号和 macOS 私有接口，这套架构里最值得单独拿出来讲清楚的，其实是一个很通用的工程问题：</p>
+<p><strong>当一个 Agent 要从隔离、静止的“单步调用”，走向低延迟、人与模型同时操作的真实桌面，运行时到底需要补上哪四层能力？</strong></p>
+<!-- more -->
+
+<h2 id="1-传输层怎么做到随叫随连边看边动">1. 传输层：怎么做到“随叫随连、边看边动”<a class="headerlink" href="#1-传输层怎么做到随叫随连边看边动" title="Permanent link">&para;</a></h2>
+<p>传统截屏方案之所以慢，是因为每点一下鼠标，都要串行走完“截图编码 → HTTP 上传 → 等模型把整步想完 → 注入点击 → 死等界面刷新”这一整圈。跨窗口复制一段内容或者填几格表单，累计耗时动辄十几秒。</p>
+<p>把链路换成 WebRTC 实时流，可以让画面、语音和指令走同一条双向长连接。但普通网页里的 WebRTC 建连其实并不快——它像给陌生人打视频电话，需要先约房间（发 HTTP 交换连接参数 SDP）、再探测双方网络怎么打通（ICE）、通了以后做加密握手（DTLS），最后还要在连接里打招呼申请开一条数据通道（SCTP）。这三四步串起来，按下快捷键依然要等。</p>
+<p><code>Skydive</code> 里的做法很务实：既然客户端和服务端都是自己控制的，就把通用协议里“来回商量”的步骤尽量砍掉：</p>
+<ol>
+<li><strong>合并初始化请求（少跑一趟 HTTP）</strong>
+   标准流程往往要先建会话、再单独发一次请求交换音视频连接参数（SDP）。这里直接打包进同一个 JSON POST 请求（总包上限 <code>10 MiB</code>），一次性把本地状态快照（<code>≤ 7 MiB</code>）、上下文配置和 SDP 全发给服务端，一趟往返全搞定。</li>
+<li><strong>写死编解码和通道号（压缩底层握手）</strong>
+   客户端和服务端提前约定死音频用 <code>Opus</code>（48 kHz 立体声）、视频用 <code>H.264</code>，不再来回协商格式；同时强制把加密握手（DTLS 1.3）塞进网络连通检查（ICE）里一起做完，并提前约好 SCTP <code>0</code> 号流专门传控制指令，连“申请开数据通道”的握手也省掉了。</li>
+<li><strong>平时空闲提前领好“连接票据”（唤醒时直接跳过 HTTP）</strong>
+   客户端在空闲时会提前找服务端领好一套下次建连要用的参数和密钥（<code>WebRTCReservation</code>），加密缓存在本地 SQLite 里。下次按下快捷键唤醒，连第一步 HTTP 请求都不发，直接拿票连媒体服务器。万一这张票在服务端已经过期被回收，底层连通探测（STUN）一报错，客户端立刻自动退回常规 POST 重新建连。</li>
+<li><strong>动作边生成边往下推，不等整条想完</strong>
+   数据通道里单条 JSON 消息限长 <code>64 KiB</code>（大状态和附件按顺序分片传，不允许交错）。服务端下发操作指令时，会按 <code>begin</code>（开始）、<code>delta</code>（增量片段）、<code>ready</code>（可执行）、<code>cancelled</code>（取消）分段推下来——像输入文本、在桌面上画高亮框这类操作，在 <code>delta</code> 阶段就已经开始往屏幕上画了。</li>
+</ol>
+<p>整个建连的快慢路径可以用下面这张时序图看清楚：</p>
+<p><img loading="lazy" alt="WebRTC 预热建连时序：票据直连快路径与过期自动回退" src="https://img.zhengyua.cn/image20261217142044493.svg?image" /></p>
+<div class="admonition tip">
+<p class="admonition-title">小结</p>
+<p>这一层的核心思路很简单：</p>
+<p>标准 WebRTC 是为了兼容任意浏览器才设计了多轮动态协商；而在两端可控的自家桌面客户端里，把格式、通道号提前约定死，再配合本地票据预热，就能把首帧等待压到最低。</p>
+</div>
+<h2 id="2-感知层多显示器怎么既看得清小字又省流量">2. 感知层：多显示器怎么既看得清小字，又省流量<a class="headerlink" href="#2-感知层多显示器怎么既看得清小字又省流量" title="Permanent link">&para;</a></h2>
+<p>做桌面控制很快会遇到一个两难问题：很多开发者会外接两三块 4K 显示器。如果把所有屏幕的原图直接喂给模型，带宽和视觉 Token 会迅速飙升；可要是把整张多屏大图等比缩成小图，代码里的小字、终端报错和密集按钮又会糊成一团。</p>
+<p>比较成熟的解法不是在单一图片分辨率上硬扛，而是拆成<strong>“主副屏拼图视频”</strong>和<strong>“精简后的界面控件树”</strong>两条路一起传。</p>
+<p><img loading="lazy" alt="模型怎么“看清”多屏桌面：主副屏拼图 + 控件树增量变化（Diff）" src="https://img.zhengyua.cn/image20261217142044491.svg?image" /></p>
+<h3 id="21-视频画面主屏留高清副屏缩成侧边小图">2.1 视频画面：主屏留高清，副屏缩成侧边小图<a class="headerlink" href="#21-视频画面主屏留高清副屏缩成侧边小图" title="Permanent link">&para;</a></h3>
+<p>多屏拼接（<code>MultiDisplayComposition</code>）没有把几块屏幕按原尺寸横排拼起来，而是按鼠标当前位置做了取舍：</p>
+<ul>
+<li><strong>正在操作的那块屏保留高清</strong>：鼠标停在哪块显示器，哪块显示器就作为画面主体保留高分辨率，并用红框标出来，确保当前窗口里的文字和按钮边缘清晰</li>
+<li><strong>其他副屏压成一列小图贴在侧边</strong>：剩余显示器缩成窄条缩略图拼进同一帧画面，模型发现目标窗口在副屏上时，直接移过去点一下侧边对应小图，本地就会把那块副屏切成高清主画面</li>
+</ul>
+<p>这样等于把“切屏”变成了一个模型本来就会的点击动作。</p>
+<h3 id="22-界面结构无障碍控件树精简后只传变化量diff">2.2 界面结构：无障碍控件树精简后只传变化量（Diff）<a class="headerlink" href="#22-界面结构无障碍控件树精简后只传变化量diff" title="Permanent link">&para;</a></h3>
+<p>只靠看视频去辨认大段文字、按钮禁用状态和超链接地址，对多模态模型来说又慢又容易看错。操作系统原本就给盲人读屏软件提供了一套“无障碍控件树（AX Tree）”，里面直接记录了窗口里每个按钮、标题和输入框的结构。</p>
+<p>客户端会在后台主动帮 Electron、Chromium 这类应用打开无障碍支持，把原始控件树读出来，但不会整棵树直接塞给模型——原始树嵌套太深、全是无关的排版空盒子。它会先跑 9 步精简（把标题绑到对应按钮上、拍平纯布局用的空容器、删掉屏幕上看不见的隐藏分支、把超链接转成简短的 Markdown 文本等），最后<strong>跟上一帧对比，只把刚刚变化的那一小块（Diff）发给模型</strong>。</p>
+<h3 id="23-桌面端和浏览器端共用同一份树处理代码">2.3 桌面端和浏览器端共用同一份树处理代码<a class="headerlink" href="#23-桌面端和浏览器端共用同一份树处理代码" title="Permanent link">&para;</a></h3>
+<p>这里还有一个很值得借鉴的工程习惯：</p>
+<p>负责控件树精简和算 Diff 的模块（<code>ComputerUseCore</code>）是用 Swift 写的，桌面端直接编译成原生程序运行，</p>
+<p>而 Codex 的浏览器自动化环境则把<strong>同一份 Swift 代码编译成 Wasm</strong> 直接复用。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">运行环境</th>
+<th style="text-align: left;">原始界面树来源</th>
+<th style="text-align: left;">精简与 Diff 代码来源</th>
+<th style="text-align: left;">模型最终拿到的结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">macOS 桌面应用</td>
+<td style="text-align: left;">系统原生窗口与 Chromium 无障碍树</td>
+<td style="text-align: left;"><code>ComputerUseCore</code>（编译为原生二进制）</td>
+<td style="text-align: left;">统一规则裁剪出的控件树变化量</td>
+</tr>
+<tr>
+<td style="text-align: left;">浏览器自动化</td>
+<td style="text-align: left;">网页 DOM 无障碍节点</td>
+<td style="text-align: left;">同一份 <code>ComputerUseCore</code>（编译为 Wasm）</td>
+<td style="text-align: left;">与桌面端完全一致的控件树结构</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>工程提醒</strong>：很多团队做多端 Agent 时，桌面端、浏览器端、插件端各自写一套脚本拼上下文，久而久之格式越漂越远，同一套模型换个端效果就掉一截。把上下文裁剪逻辑收成一份可跨端编译的公共代码，能省掉大量莫名其妙的效果排查。</p>
+</blockquote>
+<h2 id="3-并发防错画面变了旧指令刚到怎么办">3. 并发防错：画面变了，旧指令刚到怎么办<a class="headerlink" href="#3-并发防错画面变了旧指令刚到怎么办" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>这是整套设计里最有迁移价值的一块内容。</p>
+</blockquote>
+<p>在老的回合制截屏里，客户端截完图就停在原地干等，默认这期间桌面不会变化。可一旦改成实时流，画面一直在往上传，动作一直在往下发，就会冒出一个非常现实的并发问题：<strong>此刻刚落到本地的点击，其实是模型看着几百毫秒前的旧画面算出来的</strong>。</p>
+<p>举两个真实桌面里随手就能碰到的例子：</p>
+<ul>
+<li><strong>切屏点错位</strong>：模型刚决定点主屏右下角的“发送”按钮，指令还在网络上飘着，画面刚好切到了副屏；如果不加拦截继续执行，这一脚就会点中副屏右下角的其他窗口</li>
+<li><strong>人机抢键鼠</strong>：模型正按住 <code>Shift</code> 准备框选文字，用户自己伸手挪了鼠标想去点别的软件；如果先发请求问云端“要不要停”，等网络跑完一个来回，界面早被带着 <code>Shift</code> 选乱了，修饰键还可能卡死在系统里</li>
+</ul>
+<p>这类并发冲突靠写 Prompt <strong>强调模型“注意看最新画面”</strong>根本没用，</p>
+<p>而是类似使用工程视角：必须在本地客户端写死的三层防错机制。</p>
+<p><img loading="lazy" alt="画面变了但旧指令才刚到怎么办：流式 Agent 的三层本地防错机制" src="https://img.zhengyua.cn/image20261217142044492.svg?image" /></p>
+<h3 id="31-第一层每帧画面打上本地采集时间服务端原样带回">3.1 第一层：每帧画面打上本地采集时间，服务端原样带回<a class="headerlink" href="#31-第一层每帧画面打上本地采集时间服务端原样带回" title="Permanent link">&para;</a></h3>
+<p>视频编码器在打每一帧 H.264 数据时，可以把一小段自定义信息塞进帧头的附加字段（SEI，类似贴在每帧视频上的小便签）。客户端就在这里写上本地采集这一帧的毫秒时间（<code>input_video_capture_ntp_ms</code>）；服务端模型看完这帧下发操作指令时，把这个时间戳原样带回来。</p>
+<p>这个小动作一次解决了两个难题：</p>
+<ul>
+<li><strong>动作和画面能对上号</strong>：客户端收到指令时，立刻知道它是看着多久前的画面算出来的</li>
+<li><strong>单端算清 12 段耗时，不怕两台机器时钟不准</strong>：如果用服务端收到时间减客户端发送时间，两台机器时钟差几百毫秒数据就失真了；时间戳打出去再原样带回来，客户端拿发出和收回的本地时间一对比，再结合本地各个处理节点，就能把一次操作精确拆成采集准备、发送排队、首 Token、Token 生成间隔、等待注入、执行完成等 12 个阶段</li>
+</ul>
+<h3 id="32-第二层切屏和重连时核对版本号过期动作直接丢掉">3.2 第二层：切屏和重连时核对版本号，过期动作直接丢掉<a class="headerlink" href="#32-第二层切屏和重连时核对版本号过期动作直接丢掉" title="Permanent link">&para;</a></h3>
+<p>只要画面坐标系或者会话状态发生了跳变，本地执行器就不再信任管道里飘着的旧指令：</p>
+<ul>
+<li><strong>切屏立刻加画面版本号</strong>：每次切换主副屏，本地的画面版本号自动加 1（源码里叫 <code>DisplayFrameFence</code>）；随后抵达的任何旧版本号坐标指令，本地直接标记为过期动作（<code>StaleDisplayInput</code>）丢掉，绝不往屏幕里点</li>
+<li><strong>重连先核对状态版本号</strong>：WebRTC 数据通道打通后不直接开始干活，而是先检查服务端 <code>session.created</code> 里的 <code>state_revision</code> 和本地数据库版本号是否一致，对不上直接断连，防止在过期的旧状态上误操作</li>
+</ul>
+<h3 id="33-第三层双光标分开画用户一动键鼠本地先松手再清云端队列">3.3 第三层：双光标分开画；用户一动键鼠，本地先松手、再清云端队列<a class="headerlink" href="#33-第三层双光标分开画用户一动键鼠本地先松手再清云端队列" title="Permanent link">&para;</a></h3>
+<p>日常运行时，客户端会把用户的物理鼠标和模型的“虚拟光标”分开渲染、各自路由；注入文本前还会先检查当前焦点是不是密码框（系统安全输入状态则禁止注入），拦截后台进程在中途抢走前台窗口焦点，甚至会在自动打字期间临时关掉系统“连按两下空格变成句号”的自动替换设置。</p>
+<p>真正决定人机协作顺不顺手的，是用户突然介入时的<strong>先后顺序</strong>。只要底层监听（<code>EventTap</code>）发现用户动了物理鼠标或敲了键盘，本地必须先动手兜底，绝不等云端发指令：</p>
+<p><img loading="lazy" alt="用户突然介入时的处理顺序：本地先松手，再通知云端清空队列" src="https://img.zhengyua.cn/image20261217142044494.svg?image" /></p>
+<h2 id="4-进程与存储权限拆分与本地存储">4. 进程与存储：权限拆分与本地存储<a class="headerlink" href="#4-进程与存储权限拆分与本地存储" title="Permanent link">&para;</a></h2>
+<p>除了实时传输和防错，桌面 Agent 真正发到用户电脑上还要面对两个现实问题：</p>
+<p><strong>高危权限怎么隔离</strong>，以及<strong>大量历史截图和笔记存哪里</strong>。</p>
+<p><img loading="lazy" alt="实时桌面 Agent 的进程拆分与通信全貌（以 Skydive 为例）" src="https://img.zhengyua.cn/image20261217142044490.svg?image" /></p>
+<h3 id="41-拆成三个进程不把高危权限和常驻唤醒塞进-electron">4.1 拆成三个进程，不把高危权限和常驻唤醒塞进 Electron<a class="headerlink" href="#41-拆成三个进程不把高危权限和常驻唤醒塞进-electron" title="Permanent link">&para;</a></h3>
+<p>录屏、全局监听按键和模拟鼠标点击，在系统里都是权限极高的操作。如果直接做成插件塞进庞大的 Electron 主应用里，不仅整个界面进程都背上了高危权限，平时不开这功能也白白占着内存，升级还得重启主程序。拆成三个进程后，每个进程的职责都很单纯：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">进程角色</th>
+<th style="text-align: left;">形态与沙盒设置</th>
+<th style="text-align: left;">负责的事情</th>
+<th style="text-align: left;">进程间怎么配合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>桌面主应用</strong>（<code>ChatGPT.app</code>）</td>
+<td style="text-align: left;">重型 Electron 宿主</td>
+<td style="text-align: left;">验签分发、账号登录、展示设置页面</td>
+<td style="text-align: left;">启动时严格校验内置包签名；通过本机套接字（Unix Domain Socket）动态拉取配置项画设置页，无需在前端写死</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>热键助手</strong>（<code>SkydiveHelper</code>）</td>
+<td style="text-align: left;"><code>255 KB</code>，开启 App Sandbox</td>
+<td style="text-align: left;">开机轻量常驻，监听全局快捷键并按需唤醒主引擎</td>
+<td style="text-align: left;">支持临时借用系统快捷键并在退出时归还；拉起主引擎建立进程通信（macOS XPC）时双方互验签名与版本号</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>原生执行引擎</strong>（<code>Skydive.app</code>）</td>
+<td style="text-align: left;"><code>18.2 MB</code> Swift / Metal，关闭 Sandbox</td>
+<td style="text-align: left;">录屏、提取控件树、WebRTC 传输、键鼠注入与桌面画框标注</td>
+<td style="text-align: left;">独立向系统申请录屏与辅助功能权限；复用 <code>codex app-server</code> 登录态；收到 <code>update-if-idle</code> 后等会话空闲再静默替换升级</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-状态和历史截图先存本地云端要翻旧账再分片拉取">4.2 状态和历史截图先存本地，云端要翻旧账再分片拉取<a class="headerlink" href="#42-状态和历史截图先存本地云端要翻旧账再分片拉取" title="Permanent link">&para;</a></h3>
+<p>桌面 Agent 跑久会产生大量截图和语音片段。如果每轮对话都把完整历史往云端推，建连体积和带宽消耗都会失控。</p>
+<p>这里的做法很克制——<strong>以本地 SQLite 为主存储，云端按需来拿</strong>：</p>
+<ul>
+<li><strong>断网可恢复的状态表</strong>：本地 SQLite 维护带版本号的 <code>state</code> 表和 <code>pending</code> 待发队列，弱网重连或电脑休眠醒来后不会把状态写乱</li>
+<li><strong>本地加密记事本（VFS）</strong>：向模型提供 <code>list</code>、<code>read</code>、<code>write</code>、<code>append</code>、<code>search</code>、<code>patch</code> 六个文件命令，让模型自己维护任务笔记（如 <code>task1/notes.md</code>）和跨会话偏好（<code>memory.md</code>），内容全加密存在本地数据库里</li>
+<li><strong>历史媒体平时不动，要查再分片传</strong>：历史截图和音频片段（单条上限 <code>8 MiB</code>）静默留在本地磁盘，建连时只带紧凑的最新状态快照；只有模型需要回看早期上下文时，云端再发请求，本地按 <code>64 KiB</code> 一小片分页传上去</li>
+</ul>
+<h2 id="5-局限与经验">5. 局限与经验<a class="headerlink" href="#5-局限与经验" title="Permanent link">&para;</a></h2>
+<p>这套方案为了把响应速度和桌面控制做到位，也带来了三类很现实的局限：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">带来的好处</th>
+<th style="text-align: left;">对应的局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>深度绑定特定操作系统</strong></td>
+<td style="text-align: left;">硬件编解码延迟低，能直接调系统底层接口兼容全屏与锁鼠标软件，无障碍控件树也读得更全</td>
+<td style="text-align: left;">强依赖 macOS 新版本（要求 macOS 26 及以上）和大量系统底层接口，Windows 和 Linux 基本没法复用，每次系统大版本升级都要花精力适配</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>定制 WebRTC 建连与网关</strong></td>
+<td style="text-align: left;">预留票据唤醒直连、省掉多轮协商往返、视频帧与动作按时间戳对齐</td>
+<td style="text-align: left;">偏离了通用标准协议，服务端必须专门维护一套支持预留票据、自定义 JSON 建连和时间戳透传的网关</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>状态和历史媒体留在本地</strong></td>
+<td style="text-align: left;">隐私更好控、不白传历史大文件、断网容易恢复</td>
+<td style="text-align: left;">换一台电脑时跨设备同步受限，本地数据库和云端会话的版本号对齐逻辑必须写严谨</td>
+</tr>
+</tbody>
+</table>
+<p>就算平时不做桌面控制，只做 CLI Agent、代码审查或浏览器自动化，前面拆出来的做法里也有<strong>一些经验</strong>可以参考：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">原理</th>
+<th style="text-align: left;">放到其他 Agent / CLI 工程里怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>发起端打时间戳，服务端原样带回</strong></td>
+<td style="text-align: left;">发出和收回用本地同一块表算耗时，不受两台机器时钟误差干扰</td>
+<td style="text-align: left;">在 CLI 或 IDE 插件发请求时带上本地时间戳并让流式响应透传回来，低成本拆清“本地准备、队列等待、首 Token、生成耗时、工具执行”各占多久</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>当前焦点全量 + 全局缩略 + 只传变化量</strong></td>
+<td style="text-align: left;">预算有限时，不把所有内容原样硬塞，也不全局一刀切压糊</td>
+<td style="text-align: left;">做代码 Agent 时，全局只给目录或符号树缩略索引，当前正在改的文件给全量上下文，多轮之间只把新变化的文件和终端 Diff 喂给模型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>多端共用同一份上下文精简代码</strong></td>
+<td style="text-align: left;">同一份裁剪和格式化代码编译给多个端用，避免各端手写脚本导致格式越漂越远</td>
+<td style="text-align: left;">同一套 Agent 同时接 CLI、IDE 和 Web 控制台时，把上下文拼装和压缩下沉成公共库复用，减少跨端表现抖动</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>环境一变就加版本号，丢弃旧动作</strong></td>
+<td style="text-align: left;">并行或长耗时调用里，旧环境算出来的动作一旦落地就会写错位置</td>
+<td style="text-align: left;">在异步或并行工具调用中，一旦工作区 Git <code>HEAD</code> 或目标文件版本变了，执行器直接拒绝基于旧版本算出来的修改补丁</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>用户介入时，本地先清理状态再发 NACK</strong></td>
+<td style="text-align: left;">涉及人工打断时不能等网络来回确认，必须先在本地把现场收拾干净</td>
+<td style="text-align: left;">用户在终端或编辑器里手动改了代码或按了取消时，客户端先立刻停掉子进程、释放文件锁，再作废模型排队中的后续工具调用</td>
+</tr>
+</tbody>
+</table>
+<h2 id="参考">参考<a class="headerlink" href="#参考" title="Permanent link">&para;</a></h2>
+<ul>
+<li>高策：《<a href="https://gaocegege.com/Blog/genai/codex-skydive">Codex 里的 Skydive 是如何实现桌面端 Computer Use 的</a>》</li>
+<li>OpenAI Computer-Using Agent (CUA) 与 Realtime WebRTC 相关公开资料</li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+    
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime">December 17, 2026 13:51:53</span>
+  </span>
+
+    
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Created">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime">December 17, 2026 13:51:53</span>
+  </span>
+
+    
+    
+    
+  </aside>
+
+
+  
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../14/%E4%B8%8D%E7%9F%A5%E9%81%93%E8%AF%A5%E8%AF%B4%E4%BA%9B%E4%BB%80%E4%B9%88-2611%E6%9C%88%E6%80%BB%E7%BB%93/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 不知道该说些什么 26.11月总结">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                不知道该说些什么 26.11月总结
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2024–2026 catwithtudou
+    </div>
+  
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/catwithtudou" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/catwithtudou" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9zm-24.8 373.8h39.1L151.1 88h-42z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+  
+    
+  
+
+
+  
+    
+  
+
+
+
+  
+
+
+<h4>Cookie consent</h4>
+<p>We use cookies to recognize your repeated visits and preferences, as well as to measure the effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="analytics" checked>
+          <span class="task-list-indicator"></span>
+          Google Analytics
+        </label>
+      </li>
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="github" checked>
+          <span class="task-list-indicator"></span>
+          GitHub
+        </label>
+      </li>
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Manage settings</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    <script id="__config" type="application/json">{"base": "../../../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.prune", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.tabs.link", "content.code.annotation", "content.code.copy", "content.code.select", "header.autohide"], "search": "../../../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.f13b1293.min.js"></script>
+      
+        <script src="../../../../../javascripts/home.js?v=20261014"></script>
+      
+        <script src="../../../../../javascripts/search.js?v=20261014"></script>
+      
+        <script src="../../../../../javascripts/updates.js?v=20261014"></script>
+      
+        <script src="../../../../../javascripts/mathjax.js?v=20261014"></script>
+      
+        <script src="../../../../../assets/document_dates/tippy/popper.min.js"></script>
+      
+        <script src="../../../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../../../assets/document_dates/core/md5.min.js"></script>
+      
+        <script src="../../../../../assets/document_dates/core/default.config.js"></script>
+      
+        <script src="../../../../../assets/document_dates/core/utils.js"></script>
+      
+        <script src="../../../../../assets/document_dates/core/core.js"></script>
+      
+    
+  </body>
+</html>

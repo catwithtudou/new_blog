@@ -61,17 +61,17 @@
     
       <link rel="stylesheet" href="../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../assets/document_dates/tippy/tippy.css">
-    
-      <link rel="stylesheet" href="../assets/document_dates/tippy/scale.css">
+      <link rel="stylesheet" href="../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../assets/document_dates/tippy/shift-away.css">
+    
+      <link rel="stylesheet" href="../assets/document_dates/tippy/scale.css">
     
       <link rel="stylesheet" href="../assets/document_dates/tippy/light.css">
     
       <link rel="stylesheet" href="../assets/document_dates/tippy/material.css">
     
-      <link rel="stylesheet" href="../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../assets/document_dates/core/core.css">
     
@@ -1472,6 +1472,25 @@
         --summary-lines-detail: 4;
      ">
     <div class="article-card">
+        <a class="card-header" href="/new_blog/blog/2026/12/17/%E4%BB%8E-codex-skydive-%E7%9C%8B%E6%A1%8C%E9%9D%A2-computer-use/" target="_blank">
+            <div class="card-title">从 Codex Skydive 看桌面 Computer Use</div>
+            <time class="dd-timeago card-date" datetime="2026-12-17T13:51:53+08:00">2026-12-17</time>
+        </a>
+        <div class="card-body">
+            <div class="card-summary">0. Insight  - 桌面操作 Agent 难用，往往不是视觉模型点不准，而是“走一步、停一步”的截屏模式撑不住  截一张图、等模型算完、点一下再截下一张，这套流程默认模型思考时桌面不会动；  放到多屏和人机共用的真实桌面里，往返延迟累加和抢鼠标很快会暴露出来  - 工程上的解法，是按“视频通话客户端”的标准重做整条链路  以 Codex 桌面端内置组件 Skydive 为例  用 WebRTC 把画面、语音和控制指令放进同一条长连接，并提前领好连接票据存在本地，尽量省掉唤醒后的等待  - 画面和界面信息分开传：主屏看高清，副屏看小图，控件树只传变化量  鼠标所在的主屏保留高清大图，副屏缩成一列小图贴在侧边，模型点一下小图就能切屏；  系统无障碍控件树精简后只传 Diff，桌面端和浏览器端共用同一份代码</div>
+        </div>
+        <div class="card-footer">
+            <span class="read-time"><span class="read-time-icon material-icons">hourglass_top</span>10 min read</span>
+            <div class="md-tags">
+                <span class="md-tag md-tag-icon">llm</span>
+                <span class="md-tag md-tag-icon">aigc</span>
+                <span class="md-tag md-tag-icon">agent</span>
+                <span class="md-tag md-tag-icon">computer-use</span>
+                <span class="md-tag md-tag-icon">codex</span>
+            </div>
+        </div>
+    </div>
+    <div class="article-card">
         <a class="card-header" href="/new_blog/blog/2026/12/14/%E4%B8%8D%E7%9F%A5%E9%81%93%E8%AF%A5%E8%AF%B4%E4%BA%9B%E4%BB%80%E4%B9%88-2611%E6%9C%88%E6%80%BB%E7%BB%93/" target="_blank">
             <div class="card-title">不知道该说些什么 26.11月总结</div>
             <time class="dd-timeago card-date" datetime="2026-12-14T11:58:45+08:00">2026-12-14</time>
@@ -2706,18 +2725,6 @@
         </div>
         <div class="card-footer">
             <span class="read-time"><span class="read-time-icon material-icons">hourglass_top</span>5 min read</span>
-        </div>
-    </div>
-    <div class="article-card">
-        <a class="card-header" href="/new_blog/common/books_note/25055courage_to_be_disliked/" target="_blank">
-            <div class="card-title">25.05 《被讨厌的勇气》</div>
-            <time class="dd-timeago card-date" datetime="2025-05-22T11:03:49+08:00">2025-05-22</time>
-        </a>
-        <div class="card-body">
-            <div class="card-summary">第一夜：我们的不幸是谁的错？  1. 目的论 vs. 原因论  - 弃用弗洛伊德“创伤→结果”之原因论  - 提倡 目的论：情绪与行为皆服务于当前目的。例：闭门不出、愤怒、脸红恐惧  2. 心理创伤并不存在  - 经历本身不决定人；我们赋予经历的意义才决定现在  - “选择的不幸”是假装的无力，是为了回避改变  3. 自我决定  - 人随时可以改变；之所以“不改变”是因为下定了“不想改变”的决心  - 改变需要“获得幸福的勇气”</div>
-        </div>
-        <div class="card-footer">
-            <span class="read-time"><span class="read-time-icon material-icons">hourglass_top</span>6 min read</span>
         </div>
     </div>
 </div>
