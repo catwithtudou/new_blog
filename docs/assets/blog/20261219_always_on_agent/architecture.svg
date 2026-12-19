@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="957" viewBox="0 0 1000 598" role="img" aria-labelledby="title desc" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<title id="title">一份早报从定时触发到发进项目群</title><desc id="desc">定时器和用户回复写入收件箱，Worker 领取事件，读取偏好、校验权限，持久化当期任务。确认后同一事务更新审批记录并写入发件箱，投递后记录回执。</desc>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#f8fafd"/><stop offset="1" stop-color="#edf9f7"/></linearGradient><filter id="shadow" x="-15%" y="-25%" width="130%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#12295a" flood-opacity=".09"/></filter></defs>
+<rect x="0" y="0" width="1000" height="598" rx="22" fill="url(#bg)" stroke="none" stroke-width="1.3"/>
+<text x="500" y="46" text-anchor="middle" fill="#101b33" font-size="29" font-weight="700" data-max="940">一份早报从定时触发到发进项目群</text>
+<text x="500" y="81" text-anchor="middle" fill="#465875" font-size="18" font-weight="500" data-max="940">定时事件和用户回复都进收件箱，每次处理前先找到对应的那一期早报</text>
+<rect x="32" y="112" width="936" height="454" rx="17" fill="#ffffff" stroke="#ccdaeb" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="58" y="132" width="220" height="76" rx="12" fill="#eff6ff" stroke="#9bbfff" stroke-width="1.3"/>
+<text x="168.0" y="164.0" text-anchor="middle" fill="#2159d6" font-size="21" font-weight="650" data-max="210">定时器</text>
+<text x="168.0" y="191.0" text-anchor="middle" fill="#465875" font-size="18" font-weight="500" data-max="210">今天 09:00 到点</text>
+<rect x="58" y="322" width="220" height="76" rx="12" fill="#eff6ff" stroke="#9bbfff" stroke-width="1.3"/>
+<text x="168.0" y="354.0" text-anchor="middle" fill="#2159d6" font-size="21" font-weight="650" data-max="210">用户回复</text>
+<text x="168.0" y="381.0" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="210">改稿、确认、取消等</text>
+<path d="M168 213 L168 238" fill="none" stroke="#3478f6" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M168 238 L163.0 228.3" fill="none" stroke="#3478f6" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M168 238 L173.0 228.3" fill="none" stroke="#3478f6" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M168 317 L168 294" fill="none" stroke="#3478f6" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M168 294 L173.0 303.7" fill="none" stroke="#3478f6" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M168 294 L163.0 303.7" fill="none" stroke="#3478f6" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="57" y="243" width="222" height="46" rx="10" fill="#101b33" stroke="#101b33" stroke-width="1.3"/>
+<text x="168.0" y="272.84" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="650" data-max="213">收件箱</text>
+<path d="M282 266 L370 266" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<path d="M370 266 L358.8 271.8" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<path d="M370 266 L358.8 260.2" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<text x="326" y="251" text-anchor="middle" fill="#2159d6" font-size="16" font-weight="600" data-max="0">领取事件</text>
+<rect x="382" y="141" width="264" height="239" rx="15" fill="#ffffff" stroke="#77dcca" stroke-width="1.7"/>
+<text x="514" y="183" text-anchor="middle" fill="#037267" font-size="21" font-weight="650" data-max="0">执行进程（Worker）</text>
+<path d="M409 203 L619 203" fill="none" stroke="#ccdaeb" stroke-width="1.5" stroke-linecap="round"/>
+<text x="514" y="239" text-anchor="middle" fill="#101b33" font-size="18" font-weight="550" data-max="0">生成预览或处理回复</text>
+<text x="514" y="276" text-anchor="middle" fill="#101b33" font-size="18" font-weight="550" data-max="0">核对版本和目标群</text>
+<rect x="403" y="310" width="222" height="46" rx="10" fill="#edfcf8" stroke="#77dcca" stroke-width="1.3"/>
+<text x="514.0" y="339.48" text-anchor="middle" fill="#037267" font-size="18" font-weight="650" data-max="213">保存本期处理结果</text>
+<rect x="733" y="143" width="209" height="85" rx="12" fill="#f3f3ff" stroke="#b8b2ff" stroke-width="1.3"/>
+<text x="837.5" y="179.5" text-anchor="middle" fill="#534ab1" font-size="21" font-weight="650" data-max="199">长期记忆</text>
+<text x="837.5" y="206.5" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="199">写作偏好等</text>
+<rect x="733" y="292" width="209" height="85" rx="12" fill="#fffaeb" stroke="#f2c167" stroke-width="1.3"/>
+<text x="837.5" y="328.5" text-anchor="middle" fill="#a94c09" font-size="21" font-weight="650" data-max="199">权限</text>
+<text x="837.5" y="355.5" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="199">谁能查、能发给谁</text>
+<path d="M728 187 L652 187" fill="none" stroke="#7f7bed" stroke-width="3" stroke-linecap="round"/>
+<path d="M652 187 L663.2 181.2" fill="none" stroke="#7f7bed" stroke-width="3" stroke-linecap="round"/>
+<path d="M652 187 L663.2 192.8" fill="none" stroke="#7f7bed" stroke-width="3" stroke-linecap="round"/>
+<text x="690" y="173" text-anchor="middle" fill="#534ab1" font-size="16" font-weight="600" data-max="0">读取</text>
+<path d="M652 335 L728 335" fill="none" stroke="#ee9b26" stroke-width="3" stroke-linecap="round"/>
+<path d="M728 335 L716.8 340.8" fill="none" stroke="#ee9b26" stroke-width="3" stroke-linecap="round"/>
+<path d="M728 335 L716.8 329.2" fill="none" stroke="#ee9b26" stroke-width="3" stroke-linecap="round"/>
+<text x="690" y="321" text-anchor="middle" fill="#a94c09" font-size="16" font-weight="600" data-max="0">校验</text>
+<rect x="57" y="409" width="618" height="132" rx="14" fill="#edfcf8" stroke="#77dcca" stroke-width="1.3"/>
+<text x="366" y="438" text-anchor="middle" fill="#037267" font-size="18" font-weight="650" data-max="0">确认通过后，在同一个事务里完成两次写入</text>
+<rect x="74" y="451" width="270" height="76" rx="12" fill="#f5f8fc" stroke="#cfdaeb" stroke-width="1.3"/>
+<text x="209.0" y="483.0" text-anchor="middle" fill="#465875" font-size="19" font-weight="650" data-max="260">更新本期早报</text>
+<text x="209.0" y="510.0" text-anchor="middle" fill="#465875" font-size="16" font-weight="500" data-max="260">从待确认改为已批准</text>
+<rect x="360" y="451" width="296" height="76" rx="12" fill="#f5f8fc" stroke="#cfdaeb" stroke-width="1.3"/>
+<text x="508.0" y="483.0" text-anchor="middle" fill="#465875" font-size="19" font-weight="650" data-max="286">写入发件箱</text>
+<text x="508.0" y="510.0" text-anchor="middle" fill="#465875" font-size="16" font-weight="500" data-max="286">已确认的正文、群号、发送编号</text>
+<path d="M514 381 L514 406" fill="none" stroke="#0aab99" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M514 406 L509.2 396.7" fill="none" stroke="#0aab99" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M514 406 L518.8 396.7" fill="none" stroke="#0aab99" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="789" y="435" width="152" height="83" rx="12" fill="#101b33" stroke="#101b33" stroke-width="1.3"/>
+<text x="865.0" y="470.5" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="650" data-max="142">项目群</text>
+<text x="865.0" y="497.5" text-anchor="middle" fill="#dbe9fd" font-size="16" font-weight="500" data-max="142">接收早报</text>
+<path d="M679 464 L784 464" fill="none" stroke="#0aab99" stroke-width="3" stroke-linecap="round"/>
+<path d="M784 464 L772.8 469.8" fill="none" stroke="#0aab99" stroke-width="3" stroke-linecap="round"/>
+<path d="M784 464 L772.8 458.2" fill="none" stroke="#0aab99" stroke-width="3" stroke-linecap="round"/>
+<text x="731" y="451" text-anchor="middle" fill="#037267" font-size="16" font-weight="650" data-max="0">投递</text>
+<path d="M784 510 L679 510" fill="none" stroke="#3478f6" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="6 6"/>
+<path d="M679 510 L689.4 504.6" fill="none" stroke="#3478f6" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M679 510 L689.4 515.4" fill="none" stroke="#3478f6" stroke-width="2.8" stroke-linecap="round"/>
+<text x="731" y="498" text-anchor="middle" fill="#2159d6" font-size="16" font-weight="650" data-max="0">回执</text>
+</svg>

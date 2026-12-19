@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1056" viewBox="0 0 1000 660" role="img" aria-labelledby="title desc" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<title id="title">群里收到了，本地为什么还会再发一次？</title><desc id="desc">接收方已提交消息一，发送进程退出，本地回执仍为空。接收方按编号去重时，沿用发送编号返回原回执，换新编号会新增消息二。</desc>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#f8fafd"/><stop offset="1" stop-color="#f1f4ff"/></linearGradient><filter id="shadow" x="-15%" y="-25%" width="130%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#12295a" flood-opacity=".09"/></filter></defs>
+<rect x="0" y="0" width="1000" height="660" rx="22" fill="url(#bg)" stroke="none" stroke-width="1.3"/>
+<text x="500" y="46" text-anchor="middle" fill="#101b33" font-size="29" font-weight="700" data-max="940">群里收到了，本地为什么还会再发一次？</text>
+<text x="500" y="81" text-anchor="middle" fill="#465875" font-size="18" font-weight="500" data-max="940">第一次发送后，进程在写回回执前退出。重启后，同一条待发送记录又被取了出来</text>
+<rect x="33" y="109" width="934" height="517" rx="17" fill="#ffffff" stroke="#ccdaeb" stroke-width="1.2" filter="url(#shadow)"/>
+<path d="M175 180 L175 585" fill="none" stroke="#b4c5dd" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 6"/>
+<rect x="88.0" y="134" width="174" height="46" rx="10" fill="#eff6ff" stroke="#9bbfff" stroke-width="1.3"/>
+<text x="175.0" y="163.84" text-anchor="middle" fill="#2159d6" font-size="19" font-weight="650" data-max="165">发件箱</text>
+<path d="M500 180 L500 585" fill="none" stroke="#b4c5dd" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 6"/>
+<rect x="407.5" y="134" width="185" height="46" rx="10" fill="#edfcf8" stroke="#77dcca" stroke-width="1.3"/>
+<text x="500.0" y="163.84" text-anchor="middle" fill="#037267" font-size="19" font-weight="650" data-max="176">发送进程</text>
+<path d="M825 180 L825 585" fill="none" stroke="#b4c5dd" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 6"/>
+<rect x="737.0" y="134" width="176" height="46" rx="10" fill="#101b33" stroke="#101b33" stroke-width="1.3"/>
+<text x="825.0" y="163.84" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="650" data-max="167">接收方</text>
+<text x="337.5" y="218" text-anchor="middle" fill="#2159d6" font-size="18" font-weight="600" data-max="319">① 取出待发送的早报 v1</text>
+<path d="M179 229 L496 229" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<path d="M496 229 L484.8 234.8" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<path d="M496 229 L484.8 223.2" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<text x="662.5" y="218" text-anchor="middle" fill="#2159d6" font-size="18" font-weight="600" data-max="319">② 携带发送编号发出消息</text>
+<path d="M504 229 L821 229" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<path d="M821 229 L809.8 234.8" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<path d="M821 229 L809.8 223.2" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<text x="662.5" y="270" text-anchor="middle" fill="#037267" font-size="18" font-weight="600" data-max="319">③ 已写入第 1 份，返回回执 1</text>
+<path d="M821 281 L504 281" fill="none" stroke="#0aab99" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+<path d="M504 281 L515.2 275.2" fill="none" stroke="#0aab99" stroke-width="3" stroke-linecap="round"/>
+<path d="M504 281 L515.2 286.8" fill="none" stroke="#0aab99" stroke-width="3" stroke-linecap="round"/>
+<path d="M489 313 L185 313" fill="none" stroke="#e94652" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 6"/>
+<path d="M330 303 L350 323" fill="none" stroke="#e94652" stroke-width="4" stroke-linecap="round"/>
+<path d="M330 323 L350 303" fill="none" stroke="#e94652" stroke-width="4" stroke-linecap="round"/>
+<text x="520" y="321" text-anchor="start" fill="#b02432" font-size="19" font-weight="650" data-max="0">④ 进程退出，回执还没写入发件箱</text>
+<text x="337.5" y="366" text-anchor="middle" fill="#a94c09" font-size="18" font-weight="600" data-max="319">⑤ 重启后再次读到空回执</text>
+<path d="M179 377 L496 377" fill="none" stroke="#ee9b26" stroke-width="3" stroke-linecap="round"/>
+<path d="M496 377 L484.8 382.8" fill="none" stroke="#ee9b26" stroke-width="3" stroke-linecap="round"/>
+<path d="M496 377 L484.8 371.2" fill="none" stroke="#ee9b26" stroke-width="3" stroke-linecap="round"/>
+<rect x="692" y="343" width="258" height="36" rx="12" fill="#ffffff" stroke="none" stroke-width="1.3"/>
+<text x="827" y="369" text-anchor="middle" fill="#465875" font-size="16" font-weight="550" data-max="0">假设接收方按编号去重</text>
+<rect x="60" y="401" width="880" height="88" rx="11" fill="#edfcf8" stroke="#77dcca" stroke-width="1.3"/>
+<text x="175" y="454" text-anchor="middle" fill="#037267" font-size="20" font-weight="650" data-max="0">沿用原编号</text>
+<text x="502" y="438" text-anchor="middle" fill="#037267" font-size="18" font-weight="600" data-max="0">命中同一条记录，返回回执 1</text>
+<path d="M290 456 L718 456" fill="none" stroke="#0aab99" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M718 456 L707.9 461.2" fill="none" stroke="#0aab99" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M718 456 L707.9 450.8" fill="none" stroke="#0aab99" stroke-width="2.7" stroke-linecap="round"/>
+<text x="825" y="454" text-anchor="middle" fill="#037267" font-size="21" font-weight="700" data-max="0">收到 1 份</text>
+<rect x="60" y="507" width="880" height="88" rx="11" fill="#fff2f2" stroke="#ffa4ae" stroke-width="1.3"/>
+<text x="175" y="560" text-anchor="middle" fill="#b02432" font-size="20" font-weight="650" data-max="0">换一个编号</text>
+<text x="502" y="544" text-anchor="middle" fill="#b02432" font-size="18" font-weight="600" data-max="0">新增一条记录，返回回执 2</text>
+<path d="M290 562 L718 562" fill="none" stroke="#e94652" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M718 562 L707.9 567.2" fill="none" stroke="#e94652" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M718 562 L707.9 556.8" fill="none" stroke="#e94652" stroke-width="2.7" stroke-linecap="round"/>
+<text x="825" y="560" text-anchor="middle" fill="#b02432" font-size="21" font-weight="700" data-max="0">收到 2 份</text>
+</svg>

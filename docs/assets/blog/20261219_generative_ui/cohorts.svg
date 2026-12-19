@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="778" viewBox="0 0 1000 486" role="img" aria-labelledby="title desc" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<title id="title">统一改成 400ms，新增兜底集中在哪类用户？</title><desc id="desc">新用户请求占原成功请求的 5%，却占新增兜底请求的 47.1%。新用户组内有 320 次请求受影响，老用户组内有 360 次。</desc>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#f8fafd"/><stop offset="1" stop-color="#eef9f7"/></linearGradient><filter id="shadow" x="-15%" y="-25%" width="130%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#12295a" flood-opacity=".09"/></filter></defs>
+<rect x="0" y="0" width="1000" height="486" rx="22" fill="url(#bg)" stroke="none" stroke-width="1.3"/>
+<text x="500" y="46" text-anchor="middle" fill="#101b33" font-size="29" font-weight="700" data-max="940">统一改成 400ms，新增兜底集中在哪类用户？</text>
+<text x="500" y="81" text-anchor="middle" fill="#465875" font-size="18" font-weight="500" data-max="940">对比新老用户在原成功请求和新增兜底请求中的占比（模拟数据）</text>
+<rect x="35" y="111" width="930" height="340" rx="17" fill="#ffffff" stroke="#ccdaeb" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="68" y="161" text-anchor="start" fill="#101b33" font-size="21" font-weight="650" data-max="0">原本成功的请求</text>
+<text x="68" y="200" text-anchor="start" fill="#465875" font-size="22" font-weight="550" data-max="0">100,000 次</text>
+<rect x="300" y="150" width="604" height="36" rx="7" fill="#dce8fc" stroke="none" stroke-width="1.3"/>
+<rect x="300" y="150" width="30.2" height="36" rx="6" fill="#0aab99" stroke="none" stroke-width="1.3"/>
+<path d="M330.2 152 L330.2 184" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<text x="300" y="221" text-anchor="start" fill="#037267" font-size="18" font-weight="550" data-max="0">新用户 5,000 次</text>
+<text x="904" y="221" text-anchor="end" fill="#2159d6" font-size="18" font-weight="550" data-max="0">老用户 95,000 次</text>
+<text x="340.2" y="175" text-anchor="start" fill="#037267" font-size="21" font-weight="700" data-max="0">5%</text>
+<text x="888" y="175" text-anchor="end" fill="#2159d6" font-size="19" font-weight="650" data-max="0">95%</text>
+<path d="M66 276 L934 276" fill="none" stroke="#ccdaeb" stroke-width="1.4" stroke-linecap="round"/>
+<text x="68" y="308" text-anchor="start" fill="#101b33" font-size="21" font-weight="650" data-max="0">新增兜底的请求</text>
+<text x="68" y="347" text-anchor="start" fill="#465875" font-size="22" font-weight="550" data-max="0">680 次</text>
+<rect x="300" y="297" width="604" height="36" rx="7" fill="#dce8fc" stroke="none" stroke-width="1.3"/>
+<rect x="300" y="297" width="284.235294117647" height="36" rx="6" fill="#0aab99" stroke="none" stroke-width="1.3"/>
+<path d="M584.2352941176471 299 L584.2352941176471 331" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<text x="300" y="368" text-anchor="start" fill="#037267" font-size="18" font-weight="550" data-max="0">新用户 320 次</text>
+<text x="904" y="368" text-anchor="end" fill="#2159d6" font-size="18" font-weight="550" data-max="0">老用户 360 次</text>
+<text x="442.11764705882354" y="322" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="700" data-max="0">47.1%</text>
+<text x="888" y="322" text-anchor="end" fill="#2159d6" font-size="19" font-weight="650" data-max="0">52.9%</text>
+<text x="500" y="420" text-anchor="middle" fill="#101b33" font-size="19" font-weight="600" data-max="890">分母换成各组原本成功的请求，新用户新增兜底占比为 6.4%，老用户约为 0.38%</text>
+</svg>

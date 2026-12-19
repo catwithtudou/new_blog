@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="918" viewBox="0 0 1000 574" role="img" aria-labelledby="title desc" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<title id="title">模型还在输出，用户已经打开了开关</title><desc id="desc">服务端增量编译模型输出，客户端先渲染控件，用户将开关打开。后续的分析到达时，保留同一控件的状态，新用户上限仍为 600ms。</desc>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#f8fafd"/><stop offset="1" stop-color="#edf5ff"/></linearGradient><filter id="shadow" x="-15%" y="-25%" width="130%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#12295a" flood-opacity=".09"/></filter></defs>
+<rect x="0" y="0" width="1000" height="574" rx="22" fill="url(#bg)" stroke="none" stroke-width="1.3"/>
+<text x="500" y="46" text-anchor="middle" fill="#101b33" font-size="29" font-weight="700" data-max="940">模型还在输出，用户已经打开了开关</text>
+<text x="500" y="81" text-anchor="middle" fill="#465875" font-size="18" font-weight="500" data-max="940">用超时试算器演示流式更新，横向看同一个控件在三次变化中的状态</text>
+<rect x="30" y="109" width="940" height="430" rx="17" fill="#ffffff" stroke="#ccdaeb" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="184.0" y="156" text-anchor="middle" fill="#2159d6" font-size="21" font-weight="650" data-max="0">① 先画出控件</text>
+<text x="184.0" y="187" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="265">已有滑块、开关及交互逻辑</text>
+<rect x="59" y="212" width="250" height="208" rx="12" fill="#fafcff" stroke="#ccdaeb" stroke-width="1.3"/>
+<text x="77" y="247" text-anchor="start" fill="#465875" font-size="17" font-weight="550" data-max="0">默认上限</text>
+<text x="291" y="247" text-anchor="end" fill="#101b33" font-size="17" font-weight="650" data-max="0">400ms</text>
+<path d="M80 268 L288 268" fill="none" stroke="#ccdaeb" stroke-width="5" stroke-linecap="round"/>
+<path d="M80 268 L132 268" fill="none" stroke="#3478f6" stroke-width="5" stroke-linecap="round"/>
+<circle cx="132" cy="268" r="8" fill="#ffffff" stroke="#3478f6" stroke-width="4"/>
+<text x="77" y="307" text-anchor="start" fill="#101b33" font-size="16" font-weight="550" data-max="0">新用户多等 200ms</text>
+<rect x="244" y="287" width="46" height="25" rx="13" fill="#a9b9d0" stroke="none" stroke-width="1.3"/>
+<circle cx="257" cy="299.5" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<path d="M77 327 L291 327" fill="none" stroke="#ccdaeb" stroke-width="1.2" stroke-linecap="round"/>
+<text x="77" y="359" text-anchor="start" fill="#465875" font-size="17" font-weight="500" data-max="0">新用户上限</text>
+<text x="291" y="359" text-anchor="end" fill="#2159d6" font-size="18" font-weight="650" data-max="0">400ms</text>
+<text x="77" y="396" text-anchor="start" fill="#637595" font-size="16" font-weight="500" data-max="0">正在生成分析</text>
+<path d="M320 302 L364 302" fill="none" stroke="#0aab99" stroke-width="3" stroke-linecap="round"/>
+<path d="M364 302 L352.8 307.8" fill="none" stroke="#0aab99" stroke-width="3" stroke-linecap="round"/>
+<path d="M364 302 L352.8 296.2" fill="none" stroke="#0aab99" stroke-width="3" stroke-linecap="round"/>
+<text x="500.0" y="156" text-anchor="middle" fill="#037267" font-size="21" font-weight="650" data-max="0">② 用户操作</text>
+<text x="500.0" y="187" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="265">本地打开开关</text>
+<rect x="375" y="212" width="250" height="208" rx="12" fill="#fafcff" stroke="#ccdaeb" stroke-width="1.3"/>
+<text x="393" y="247" text-anchor="start" fill="#465875" font-size="17" font-weight="550" data-max="0">默认上限</text>
+<text x="607" y="247" text-anchor="end" fill="#101b33" font-size="17" font-weight="650" data-max="0">400ms</text>
+<path d="M396 268 L604 268" fill="none" stroke="#ccdaeb" stroke-width="5" stroke-linecap="round"/>
+<path d="M396 268 L448 268" fill="none" stroke="#3478f6" stroke-width="5" stroke-linecap="round"/>
+<circle cx="448" cy="268" r="8" fill="#ffffff" stroke="#3478f6" stroke-width="4"/>
+<text x="393" y="307" text-anchor="start" fill="#101b33" font-size="16" font-weight="550" data-max="0">新用户多等 200ms</text>
+<rect x="560" y="287" width="46" height="25" rx="13" fill="#0aab99" stroke="none" stroke-width="1.3"/>
+<circle cx="593" cy="299.5" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<path d="M393 327 L607 327" fill="none" stroke="#ccdaeb" stroke-width="1.2" stroke-linecap="round"/>
+<text x="393" y="359" text-anchor="start" fill="#465875" font-size="17" font-weight="500" data-max="0">新用户上限</text>
+<text x="607" y="359" text-anchor="end" fill="#037267" font-size="18" font-weight="650" data-max="0">600ms</text>
+<text x="393" y="396" text-anchor="start" fill="#637595" font-size="16" font-weight="500" data-max="0">正在生成分析</text>
+<path d="M636 302 L680 302" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<path d="M680 302 L668.8 307.8" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<path d="M680 302 L668.8 296.2" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round"/>
+<text x="816.0" y="156" text-anchor="middle" fill="#037267" font-size="21" font-weight="650" data-max="0">③ 后续内容到达</text>
+<text x="816.0" y="187" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="265">追加分析，保留控件状态</text>
+<rect x="691" y="212" width="250" height="208" rx="12" fill="#fafcff" stroke="#ccdaeb" stroke-width="1.3"/>
+<text x="709" y="247" text-anchor="start" fill="#465875" font-size="17" font-weight="550" data-max="0">默认上限</text>
+<text x="923" y="247" text-anchor="end" fill="#101b33" font-size="17" font-weight="650" data-max="0">400ms</text>
+<path d="M712 268 L920 268" fill="none" stroke="#ccdaeb" stroke-width="5" stroke-linecap="round"/>
+<path d="M712 268 L764 268" fill="none" stroke="#3478f6" stroke-width="5" stroke-linecap="round"/>
+<circle cx="764" cy="268" r="8" fill="#ffffff" stroke="#3478f6" stroke-width="4"/>
+<text x="709" y="307" text-anchor="start" fill="#101b33" font-size="16" font-weight="550" data-max="0">新用户多等 200ms</text>
+<rect x="876" y="287" width="46" height="25" rx="13" fill="#0aab99" stroke="none" stroke-width="1.3"/>
+<circle cx="909" cy="299.5" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<path d="M709 327 L923 327" fill="none" stroke="#ccdaeb" stroke-width="1.2" stroke-linecap="round"/>
+<text x="709" y="359" text-anchor="start" fill="#465875" font-size="17" font-weight="500" data-max="0">新用户上限</text>
+<text x="923" y="359" text-anchor="end" fill="#037267" font-size="18" font-weight="650" data-max="0">600ms</text>
+<rect x="703" y="375" width="226" height="33" rx="6" fill="#edfcf8" stroke="#77dcca" stroke-width="1.3"/>
+<text x="816.0" y="397.26" text-anchor="middle" fill="#037267" font-size="16" font-weight="650" data-max="217">还要看首屏的实际耗时</text>
+<rect x="59" y="458" width="211" height="50" rx="10" fill="#f5f8fc" stroke="#cfdaeb" stroke-width="1.3"/>
+<text x="164.5" y="489.12" text-anchor="middle" fill="#465875" font-size="17" font-weight="650" data-max="202">Markdown、JSX、JS</text>
+<path d="M279 483 L308 483" fill="none" stroke="#465875" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M308 483 L298.7 487.8" fill="none" stroke="#465875" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M308 483 L298.7 478.2" fill="none" stroke="#465875" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="318" y="458" width="181" height="50" rx="10" fill="#eff6ff" stroke="#9bbfff" stroke-width="1.3"/>
+<text x="408.5" y="489.12" text-anchor="middle" fill="#2159d6" font-size="17" font-weight="650" data-max="172">服务端增量编译</text>
+<path d="M508 483 L537 483" fill="none" stroke="#465875" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M537 483 L527.7 487.8" fill="none" stroke="#465875" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M537 483 L527.7 478.2" fill="none" stroke="#465875" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="547" y="458" width="180" height="50" rx="10" fill="#edfcf8" stroke="#77dcca" stroke-width="1.3"/>
+<text x="637.0" y="489.12" text-anchor="middle" fill="#037267" font-size="17" font-weight="650" data-max="171">客户端沙箱执行</text>
+<path d="M736 483 L765 483" fill="none" stroke="#465875" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M765 483 L755.7 487.8" fill="none" stroke="#465875" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M765 483 L755.7 478.2" fill="none" stroke="#465875" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="775" y="458" width="166" height="50" rx="10" fill="#edfcf8" stroke="#77dcca" stroke-width="1.3"/>
+<text x="858.0" y="489.12" text-anchor="middle" fill="#037267" font-size="17" font-weight="650" data-max="157">按变化更新视图</text>
+</svg>
