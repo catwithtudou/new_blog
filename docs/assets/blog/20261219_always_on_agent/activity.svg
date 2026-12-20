@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="901" viewBox="0 0 1000 563" role="img" aria-labelledby="title desc" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1549" height="843" viewBox="16 16 968 527" role="img" aria-labelledby="title desc" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
 <title id="title">最后一步写库失败，前面三分钟要重跑吗？</title><desc id="desc">查日志耗时两分钟，生成正文耗时一分钟。三步放进一个 Activity，写库失败会导致整段重试。分别保存前两步结果后，只需重试写草稿。时间为示例。</desc>
 <defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#f8fafd"/><stop offset="1" stop-color="#edf5ff"/></linearGradient><filter id="shadow" x="-15%" y="-25%" width="130%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#12295a" flood-opacity=".09"/></filter></defs>
 <rect x="0" y="0" width="1000" height="563" rx="22" fill="url(#bg)" stroke="none" stroke-width="1.3"/>

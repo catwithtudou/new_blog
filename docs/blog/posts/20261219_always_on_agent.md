@@ -35,7 +35,7 @@ Anthropic 在 [Building always-on agents](https://claude.com/resources/articles/
 
 放到早报里看，早上九点，Agent 查指标、看日志、整理草稿，发给我预览。这次 Run 到这里就可以结束了。
 
-[![九点进程 A 生成草稿并保存。十一点发版，等确认的记录仍在。下午进程 B 校验用户确认，投递同一版并保存回执。时间仅作示意。](https://img.zhengyua.cn/image20261220001417665.svg?image)](https://img.zhengyua.cn/image20261220001417665.svg?image)
+[![九点进程 A 生成草稿并保存。十一点发版，等确认的记录仍在。下午进程 B 校验用户确认，投递同一版并保存回执。时间仅作示意。](https://img.zhengyua.cn/image20261220112820423.svg?image)](https://img.zhengyua.cn/image20261220112820423.svg?image)
 
 中间这几个小时，既不用占着一个模型请求，也不用专门留一个进程给这份早报。下午要不要再调一次模型，得看我回了什么。
 
@@ -49,7 +49,7 @@ Anthropic 在 [Building always-on agents](https://claude.com/resources/articles/
 
 Anthropic 提到了定时器、收件箱、记忆、权限和发件箱这五个组件。我试着把它们放进早报的处理流程里。
 
-[![定时器和用户回复写入收件箱，Worker 领取事件，读取偏好、校验权限，持久化当期任务。确认后同一事务更新审批记录并写入发件箱，投递后记录回执。](https://img.zhengyua.cn/image20261220001417663.svg?image)](https://img.zhengyua.cn/image20261220001417663.svg?image)
+[![定时器和用户回复写入收件箱，Worker 领取事件，读取偏好、校验权限，持久化当期任务。确认后同一事务更新审批记录并写入发件箱，投递后记录回执。](https://img.zhengyua.cn/image20261220112820415.svg?image)](https://img.zhengyua.cn/image20261220112820415.svg?image)
 
 这里我单独加了一份业务记录，保存每一期的草稿、版本、目标群和审批状态。比如收到一句「可以发了」，收件箱只能告诉我有这么一条消息。到底有没有待确认的早报、有几份，得去查这份记录。
 
@@ -132,7 +132,7 @@ planned → queued → running → draft(vN) → waiting_approval → approved �
 | `sending` | `send_id`、`claim_token`、租约、尝试次数、开始时间 | 根据回执完成，超时先进入结果核实，不能无条件重发 |
 | `sent / uncertain` | 回执，或最后一次调用信息 | 已完成就结束，未知就查询或人工核实 |
 
-[![同一期早报从计划到投递经过多个可恢复状态。claim_token 防止旧 Worker 写回，version 绑定用户确认的草稿，send_id 绑定一次业务投递。](https://img.zhengyua.cn/image20261220010236369.svg?image)](https://img.zhengyua.cn/image20261220010236369.svg?image)
+[![同一期早报从计划到投递经过多个可恢复状态。claim_token 防止旧 Worker 写回，version 绑定用户确认的草稿，send_id 绑定一次业务投递。](https://img.zhengyua.cn/image20261220112820422.svg?image)](https://img.zhengyua.cn/image20261220112820422.svg?image)
 
 `waiting_approval` 也要有有效期。早报过了当天仍未确认，就应该自动过期，不能让几天前的通知卡片继续批准旧内容。
 
@@ -162,7 +162,7 @@ Workflow 只负责决定下一步做什么，并保存每一步的结果。`quer
 
 这不要求所有业务都引入 Temporal。流程短、等待少时，数据库事务、Cron 和发件箱已经够用。跨天等待、需要接收用户信号、步骤多且经常从中间恢复时，可以让 Workflow 管编排和等待，业务表继续保存草稿版本、审批状态和发件箱记录。两者解决的是不同层次的问题。
 
-[![查日志耗时两分钟，生成正文耗时一分钟。三步放进一个 Activity，写库失败会导致整段重试。分别保存前两步结果后，只需重试写草稿。时间为示例。](https://img.zhengyua.cn/image20261220001417662.svg?image)](https://img.zhengyua.cn/image20261220001417662.svg?image)
+[![查日志耗时两分钟，生成正文耗时一分钟。三步放进一个 Activity，写库失败会导致整段重试。分别保存前两步结果后，只需重试写草稿。时间为示例。](https://img.zhengyua.cn/image20261220112820414.svg?image)](https://img.zhengyua.cn/image20261220112820414.svg?image)
 
 Temporal 恢复执行时，会根据事件历史重放 Workflow 的逻辑。已经记录完成的 Activity 可以直接复用结果。如果把查日志、调模型、写草稿全包进一个 Activity，最后一步写库失败，重试的单位也就变成了这一整段。
 
@@ -182,7 +182,7 @@ Temporal 恢复执行时，会根据事件历史重放 Workflow 的逻辑。已�
 
 消息已经发出去了，对方也收到了。就在本地准备记录「发送成功」时，进程挂了。
 
-[![接收方已提交消息一，发送进程退出，本地回执仍为空。接收方按编号去重时，沿用发送编号返回原回执，换新编号会新增消息二。](https://img.zhengyua.cn/image20261220001417664.svg?image)](https://img.zhengyua.cn/image20261220001417664.svg?image)
+[![接收方已提交消息一，发送进程退出，本地回执仍为空。接收方按编号去重时，沿用发送编号返回原回执，换新编号会新增消息二。](https://img.zhengyua.cn/image20261220112820420.svg?image)](https://img.zhengyua.cn/image20261220112820420.svg?image)
 
 我用 Python 和两个独立的 SQLite 数据库模拟了一下。发送方的发件箱里只有一份确认过的早报，接收方每成功插入一行，就算收到一份。
 
