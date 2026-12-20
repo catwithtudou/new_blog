@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="901" viewBox="0 0 1000 563" role="img" aria-labelledby="title desc" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<title id="title">最后一步写库失败，前面三分钟要重跑吗？</title><desc id="desc">查日志耗时两分钟，生成正文耗时一分钟。三步放进一个 Activity，写库失败会导致整段重试。分别保存前两步结果后，只需重试写草稿。时间为示例。</desc>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#f8fafd"/><stop offset="1" stop-color="#edf5ff"/></linearGradient><filter id="shadow" x="-15%" y="-25%" width="130%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#12295a" flood-opacity=".09"/></filter></defs>
+<rect x="0" y="0" width="1000" height="563" rx="22" fill="url(#bg)" stroke="none" stroke-width="1.3"/>
+<text x="500" y="46" text-anchor="middle" fill="#101b33" font-size="29" font-weight="700" data-max="940">最后一步写库失败，前面三分钟要重跑吗？</text>
+<text x="500" y="81" text-anchor="middle" fill="#465875" font-size="18" font-weight="500" data-max="940">同一段业务逻辑，拆分 Activity 的方式决定一次重试要做多少事</text>
+<rect x="34" y="111" width="932" height="196" rx="17" fill="#ffffff" stroke="#ccdaeb" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="63" y="151" text-anchor="start" fill="#101b33" font-size="21" font-weight="650" data-max="0">① 三步放进一个 Activity</text>
+<text x="932" y="151" text-anchor="end" fill="#b02432" font-size="18" font-weight="650" data-max="0">重试时从查日志开始</text>
+<rect x="62" y="172" width="874" height="85" rx="12" fill="#fff2f2" stroke="#ffa4ae" stroke-width="1.3"/>
+<rect x="77" y="180" width="222" height="69" rx="12" fill="#f5f8fc" stroke="#cfdaeb" stroke-width="1.3"/>
+<text x="188.0" y="208.5" text-anchor="middle" fill="#465875" font-size="19" font-weight="650" data-max="212">查日志</text>
+<text x="188.0" y="235.5" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="212">2 分钟</text>
+<path d="M314 214 L372 214" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M372 214 L362.3 219.0" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M372 214 L362.3 209.0" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="388" y="180" width="222" height="69" rx="12" fill="#f5f8fc" stroke="#cfdaeb" stroke-width="1.3"/>
+<text x="499.0" y="208.5" text-anchor="middle" fill="#465875" font-size="19" font-weight="650" data-max="212">调模型生成正文</text>
+<text x="499.0" y="235.5" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="212">1 分钟</text>
+<path d="M625 214 L683 214" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M683 214 L673.3 219.0" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M683 214 L673.3 209.0" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="699" y="180" width="222" height="69" rx="12" fill="#fff2f2" stroke="#ffa4ae" stroke-width="1.3"/>
+<text x="810.0" y="208.5" text-anchor="middle" fill="#b02432" font-size="19" font-weight="650" data-max="212">写草稿库</text>
+<text x="810.0" y="235.5" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="212">写入失败</text>
+<path d="M879 254 L879 282" fill="none" stroke="#e94652" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M879 282 L188 282" fill="none" stroke="#e94652" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M188 282 L188 255" fill="none" stroke="#e94652" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M188 255 L193.0 264.7" fill="none" stroke="#e94652" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M188 255 L183.0 264.7" fill="none" stroke="#e94652" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="414" y="264" width="238" height="36" rx="12" fill="#ffffff" stroke="none" stroke-width="1.3"/>
+<text x="533" y="288" text-anchor="middle" fill="#b02432" font-size="17" font-weight="600" data-max="0">整段重试</text>
+<rect x="34" y="331" width="932" height="196" rx="17" fill="#ffffff" stroke="#ccdaeb" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="63" y="371" text-anchor="start" fill="#101b33" font-size="21" font-weight="650" data-max="0">② 每一步单独作为一个 Activity</text>
+<text x="932" y="371" text-anchor="end" fill="#037267" font-size="18" font-weight="650" data-max="0">重试时直接取出已保存的正文</text>
+<rect x="77" y="400" width="222" height="69" rx="12" fill="#edfcf8" stroke="#77dcca" stroke-width="1.3"/>
+<text x="188.0" y="428.5" text-anchor="middle" fill="#037267" font-size="19" font-weight="650" data-max="212">查日志</text>
+<text x="188.0" y="455.5" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="212">已记录快照</text>
+<path d="M314 434 L372 434" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M372 434 L362.3 439.0" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M372 434 L362.3 429.0" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="388" y="400" width="222" height="69" rx="12" fill="#edfcf8" stroke="#77dcca" stroke-width="1.3"/>
+<text x="499.0" y="428.5" text-anchor="middle" fill="#037267" font-size="19" font-weight="650" data-max="212">调模型生成正文</text>
+<text x="499.0" y="455.5" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="212">已记录正文</text>
+<path d="M625 434 L683 434" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M683 434 L673.3 439.0" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M683 434 L673.3 429.0" fill="none" stroke="#465875" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="699" y="400" width="222" height="69" rx="12" fill="#fff2f2" stroke="#ffa4ae" stroke-width="1.3"/>
+<text x="810.0" y="428.5" text-anchor="middle" fill="#b02432" font-size="19" font-weight="650" data-max="212">写草稿库</text>
+<text x="810.0" y="455.5" text-anchor="middle" fill="#465875" font-size="17" font-weight="500" data-max="212">写入失败</text>
+<path d="M879 474 L879 502" fill="none" stroke="#0aab99" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M879 502 L737 502" fill="none" stroke="#0aab99" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M737 502 L737 475" fill="none" stroke="#0aab99" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M737 475 L742.0 484.7" fill="none" stroke="#0aab99" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M737 475 L732.0 484.7" fill="none" stroke="#0aab99" stroke-width="2.6" stroke-linecap="round"/>
+<text x="77" y="507" text-anchor="start" fill="#037267" font-size="17" font-weight="600" data-max="0">前两步已完成，重放时直接复用结果</text>
+</svg>

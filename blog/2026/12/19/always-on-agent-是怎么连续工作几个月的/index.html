@@ -1,0 +1,2430 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="catwithtudou's blog: technical notes on server engineering and applied LLM technologies, plus periodic reflections on life, work, and technical practice.">
+      
+      
+        <meta name="author" content="catwithtudou️">
+      
+      
+        <link rel="canonical" href="https://zhengyua.cn/new_blog/blog/2026/12/19/always-on-agent-%E6%98%AF%E6%80%8E%E4%B9%88%E8%BF%9E%E7%BB%AD%E5%B7%A5%E4%BD%9C%E5%87%A0%E4%B8%AA%E6%9C%88%E7%9A%84/">
+      
+      
+        <link rel="prev" href="../%E4%BB%8E-chatgpt-intelligent-ui-%E7%9C%8B%E4%BB%80%E4%B9%88%E6%A0%B7%E7%9A%84%E5%9B%9E%E7%AD%94%E5%80%BC%E5%BE%97%E5%81%9A%E6%88%90%E4%B8%80%E4%B8%AA%E5%B7%A5%E5%85%B7/">
+      
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../../../assets/logo.jpeg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.2">
+    
+    
+      
+        <title>Always-on Agent 是怎么连续工作几个月的？ - catwithtudou️🌦️</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.d7758b05.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/home.css?v=20261012">
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/updates.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/fonts/material-icons.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/tippy.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/shift-away.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/light.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/scale.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/backdrop.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/core/core.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-WZVK8HDP5T"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-WZVK8HDP5T",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-WZVK8HDP5T",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#always-on-agent-是怎么连续工作几个月的" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="catwithtudou️🌦️" class="md-header__button md-logo" aria-label="catwithtudou️🌦️" data-md-component="logo">
+      
+  <img src="../../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            catwithtudou️🌦️
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Always-on Agent 是怎么连续工作几个月的？
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/catwithtudou" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    catwithtudou
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+    
+  
+  🌦️Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../../" class="md-tabs__link">
+          
+  
+    
+  
+  📌MainPage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../updates/" class="md-tabs__link">
+        
+  
+    
+  
+  🆕Recently Updated
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../language/" class="md-tabs__link">
+          
+  
+    
+  
+  Language
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../algorithms/" class="md-tabs__link">
+          
+  
+    
+  
+  Algorithms
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../os/" class="md-tabs__link">
+          
+  
+    
+  
+  OS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../network/" class="md-tabs__link">
+          
+  
+    
+  
+  Network
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../ds/" class="md-tabs__link">
+          
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../architecture/" class="md-tabs__link">
+          
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../middleware/" class="md-tabs__link">
+          
+  
+    
+  
+  Middleware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../project/" class="md-tabs__link">
+          
+  
+    
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../common/01-100_tips/" class="md-tabs__link">
+          
+  
+    
+  
+  Common
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="catwithtudou️🌦️" class="md-nav__button md-logo" aria-label="catwithtudou️🌦️" data-md-component="logo">
+      
+  <img src="../../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    catwithtudou️🌦️
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/catwithtudou" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    catwithtudou
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    🌦️Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    📌MainPage
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            📌MainPage
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../me/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    🌦️Me
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    🔗Tags
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    📁Archive
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            📁Archive
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2026
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2025/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2025
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2024/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2024
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2022/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2022
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    🗂️Categories
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            🗂️Categories
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/aigc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    aigc
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/monthly-review/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    monthly review
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/network/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    network
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/os/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    os
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/server/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    server
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/%E6%97%A5%E5%B8%B8%E7%94%9F%E6%B4%BB/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    日常生活
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../updates/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    🆕Recently Updated
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../language/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Language
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../algorithms/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Algorithms
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../os/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    OS
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../network/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Network
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../ds/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    DS
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../architecture/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Architecture
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../middleware/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Middleware
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../project/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Project
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../common/01-100_tips/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Common
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-insight" class="md-nav__link">
+    <span class="md-ellipsis">
+      0. Insight
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-先把一直在线拆开看" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 先把「一直在线」拆开看
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-服务重启以后哪些东西不能丢" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 服务重启以后，哪些东西不能丢？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 服务重启以后，哪些东西不能丢？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-定时器管将来要做的事收件箱管现在该做的事" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 定时器管将来要做的事，收件箱管现在该做的事
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-以后都这么写和这次可以发是两类信息" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 「以后都这么写」和「这次可以发」是两类信息
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-跑了三个月要把三个月的对话都带上吗" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 跑了三个月，要把三个月的对话都带上吗？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-一条早报要保存哪些状态" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 一条早报要保存哪些状态？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-写草稿失败了还要重新调一次模型吗" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 写草稿失败了，还要重新调一次模型吗？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-做个实验群里到底会收到几份早报" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 做个实验，群里到底会收到几份早报？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 做个实验，群里到底会收到几份早报？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-重试能保证什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 重试能保证什么？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-我会挑哪几个时间点重启服务" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 我会挑哪几个时间点重启服务？
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../../" class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"/></svg>
+                        <time datetime="2026-12-19 00:00:00+00:00" class="md-ellipsis">Saturday, December 19, 2026</time>
+                      </div>
+                    </li>
+                    
+                    
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 3v15h3V3zm3 2 4 13 3-1-4-13zM5 5v13h3V5zM3 19v2h18v-2z"/></svg>
+                          <span class="md-ellipsis">
+                            in
+                            
+                              <a href="../../../../category/aigc/">aigc</a></span>
+                        </div>
+                      </li>
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
+                          <span class="md-ellipsis">
+                            
+                              6 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+  
+
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+        <a href="../../../../tags/#tag:agent" class="md-tag">agent</a>
+      
+    
+      
+      
+      
+        <a href="../../../../tags/#tag:agent-runtime" class="md-tag">agent-runtime</a>
+      
+    
+      
+      
+      
+        <a href="../../../../tags/#tag:backend" class="md-tag">backend</a>
+      
+    
+      
+      
+      
+        <a href="../../../../tags/#tag:llm" class="md-tag">llm</a>
+      
+    
+      
+      
+      
+        <a href="../../../../tags/#tag:temporal" class="md-tag">temporal</a>
+      
+    
+  </nav>
+
+
+  
+  
+
+
+<h1 id="always-on-agent-是怎么连续工作几个月的">Always-on Agent 是怎么连续工作几个月的？<a class="headerlink" href="#always-on-agent-是怎么连续工作几个月的" title="Permanent link">&para;</a></h1>
+<h2 id="0-insight">0. Insight<a class="headerlink" href="#0-insight" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Agent 每天都在工作，单次运行可能只有几分钟。</strong> 早上写好草稿就可以结束这次运行，等到下午用户确认时，完全可以换个进程接手</li>
+<li><strong>保存对话能接着聊，保存任务进度才能接着做。</strong> 哪一期还没跑、写到了哪一版、这一版能发给谁，都得有地方查</li>
+<li><strong>失败后要重做多少事，取决于上次把结果存到了哪一步。</strong> 把查日志、调模型、写草稿放在一起重试，最后一步写库失败，连写好的正文都可能换一份</li>
+<li><strong>本地没记下回执，群里可能已经收到了消息。</strong> 用两个 SQLite 数据库模拟了一次进程重启，即使接收方按编号去重，重试时换了编号，同一份早报依然会收到两次</li>
+</ul>
+<blockquote>
+<p>每天早上九点，把昨晚的服务异常整理成一份早报，先发给我看。我确认以后，再发到项目群。</p>
+</blockquote>
+<p>这句话只交代一次，任务可能会跑上好几个月。</p>
+<p>假设某天早上我收到了草稿，十一点后台服务发版，下午两点多才想起来点「确认发送」。</p>
+<p><strong>早上写稿的进程早就退出了。下午接手的进程怎么知道我确认的是哪份早报？</strong></p>
+<!-- more -->
+
+<h2 id="1-先把一直在线拆开看">1. 先把「一直在线」拆开看<a class="headerlink" href="#1-先把一直在线拆开看" title="Permanent link">&para;</a></h2>
+<p>Anthropic 在 <a href="https://claude.com/resources/articles/building-always-on-agents">Building always-on agents</a> 里区分了两个概念。一次唤醒后集中处理事情的过程叫 <code>Run</code>。几次 Run 可以共用一段会话，也就是 <code>Session</code>，里面记录了对话和工具调用。</p>
+<p>放到早报里看，早上九点，Agent 查指标、看日志、整理草稿，发给我预览。这次 Run 到这里就可以结束了。</p>
+<p><a href="https://img.zhengyua.cn/image20261220001417665.svg?image"><img loading="lazy" alt="九点进程 A 生成草稿并保存。十一点发版，等确认的记录仍在。下午进程 B 校验用户确认，投递同一版并保存回执。时间仅作示意。" src="https://img.zhengyua.cn/image20261220001417665.svg?image" /></a></p>
+<p>中间这几个小时，既不用占着一个模型请求，也不用专门留一个进程给这份早报。下午要不要再调一次模型，得看我回了什么。</p>
+<ul>
+<li>如果我说「把昨晚两次报警合并一下，再说清楚影响范围」，需要模型继续分析，生成新版本</li>
+<li>如果我点的是草稿下面的「确认发送」，按钮会带回本期编号、草稿版本和目标群，服务端核验通过就把这一版放进发件箱，整个过程用不着再调模型</li>
+<li>如果我只在聊天窗口里说了句「可以发了」，手上又有两份待确认的稿子，那就得先问清楚我要发哪一份</li>
+</ul>
+<p>所以，给 Agent 配一条每天九点执行的 Cron，只解决了最开始怎么唤醒它。要把整件事做完，还得处理后面陆续到来的消息。</p>
+<h2 id="2-服务重启以后哪些东西不能丢">2. 服务重启以后，哪些东西不能丢？<a class="headerlink" href="#2-服务重启以后哪些东西不能丢" title="Permanent link">&para;</a></h2>
+<p>Anthropic 提到了定时器、收件箱、记忆、权限和发件箱这五个组件。我试着把它们放进早报的处理流程里。</p>
+<p><a href="https://img.zhengyua.cn/image20261220001417663.svg?image"><img loading="lazy" alt="定时器和用户回复写入收件箱，Worker 领取事件，读取偏好、校验权限，持久化当期任务。确认后同一事务更新审批记录并写入发件箱，投递后记录回执。" src="https://img.zhengyua.cn/image20261220001417663.svg?image" /></a></p>
+<p>这里我单独加了一份业务记录，保存每一期的草稿、版本、目标群和审批状态。比如收到一句「可以发了」，收件箱只能告诉我有这么一条消息。到底有没有待确认的早报、有几份，得去查这份记录。</p>
+<h3 id="21-定时器管将来要做的事收件箱管现在该做的事">2.1 定时器管将来要做的事，收件箱管现在该做的事<a class="headerlink" href="#21-定时器管将来要做的事收件箱管现在该做的事" title="Permanent link">&para;</a></h3>
+<p>同样是九点的早报没出来，有两种情况。</p>
+<p><strong>第一种，九点整调度服务正在发版，根本没人触发今天的任务。</strong></p>
+<p>我会把每份计划的下次触发时间 <code>next_run_at</code> 存下来。九点零五服务恢复时，扫描到九点这期还没执行，就按事先定好的有效期判断要不要补跑。</p>
+<p>早报晚五分钟发，通常没什么问题。换成九点开会前的提醒，十点才恢复，再叫我准备开会就有点尴尬了。</p>
+<p><strong>第二种，九点的任务已经生成了，通知执行进程（Worker）的请求却超时了。</strong></p>
+<p>调度器可以先把「生成今天的早报」作为一条事件写进收件箱，再去唤醒 Worker。如果使用同一个数据库，写入事件和推进 <code>next_run_at</code> 可以放在同一个事务里。</p>
+<p>即使唤醒请求丢了，后面还有 Worker 能定期捞出这条待处理事件。调度器重复提交时，用「计划编号 + 原定执行时间」做唯一约束，避免同一期重复入队。这里要用原定的九点，换成补跑时的九点零五，就成了另一条事件。</p>
+<p>同一期只入队一次，执行时仍然可能有两个 Worker。比如第一个 Worker 卡住了，领取超时，第二个 Worker 接手，这时第一个又恢复了。</p>
+<p>如果用数据库来做，我会在每次领取时换一个编号。写回进度时要求编号和当前记录一致，这样先前的 Worker 就没法覆盖新进度了。至于它已经发出去的消息，换个编号可收不回来，第四节专门做个实验。</p>
+<h3 id="22-以后都这么写和这次可以发是两类信息">2.2 「以后都这么写」和「这次可以发」是两类信息<a class="headerlink" href="#22-以后都这么写和这次可以发是两类信息" title="Permanent link">&para;</a></h3>
+<p>「以后把受影响的用户数放在最前面」，适合记到长期偏好里。</p>
+<p>「这次可以发」，必须落到一份具体的草稿和一组具体的收件人上。</p>
+<p>把前面的流程稍微改一下。早上九点生成了第一版，九点半我又让 Agent 补充了几个案例，生成了第二版。下午我在手机通知里点了第一版下面的确认按钮，这次确认可以直接拿去发第二版吗？</p>
+<p>我会给每期早报保留一条当前记录。等待确认期间，每次改稿或变更目标群，都要递增版本号。</p>
+<p>用户点确认，服务端校验身份和权限后，再做一次有条件的更新。</p>
+<div class="language-sql highlight"><span class="filename">SQL</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">briefing</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'approved'</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">briefing_id</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">viewed_version</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">audience_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">viewed_audience</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'waiting_approval'</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">approval_expires_at</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">;</span>
+</code></pre></div>
+<p>这里要看的是<strong>实际更新了几行</strong>。我点的是第一版的卡片，数据库里已经是第二版，更新 0 行。这时可以把第二版展示给我，重新确认。对着同一版连点两次，第二次也匹配不到 <code>waiting_approval</code>。</p>
+<p>只有更新了 1 行，才在同一个事务里把这一版的正文和目标群写入发件箱。后续投递直接取这份内容。如果等到发消息时再查一次「最新草稿」，前面费劲校验的版本号就白校验了。</p>
+<h3 id="23-跑了三个月要把三个月的对话都带上吗">2.3 跑了三个月，要把三个月的对话都带上吗？<a class="headerlink" href="#23-跑了三个月要把三个月的对话都带上吗" title="Permanent link">&para;</a></h3>
+<p>假设今天是第 90 天。为了写今天的早报，Agent 大概率用不上第 12 天查过的几千行日志。倒是第 12 天我说的那句「同一次故障引起的报警合并写」，今天还得记得。</p>
+<p>我会给每天的早报单开一个 Session。当天我追问「第二条为什么没有影响用户」，就接着这期的上下文查。第二天再跑，只带上长期偏好、还没处理完的异常和必要的查询入口。</p>
+<p>比如昨晚同一个服务又报错了，想知道和上周是不是同一件事，就拿异常编号去查上周的记录。这样既不用每次重读三个月的日志，也不用指望一份不断压缩的对话摘要，刚好留下了今天需要的细节。</p>
+<p><strong>长期保留一份记录，和每次调用模型都把它读进来，是两件事。</strong></p>
+<h3 id="24-一条早报要保存哪些状态">2.4 一条早报要保存哪些状态？<a class="headerlink" href="#24-一条早报要保存哪些状态" title="Permanent link">&para;</a></h3>
+<p>前面分别讲了定时器、收件箱、草稿和发件箱。把它们按用户看到的主线串起来，一期早报至少要能走完下面这条状态链。实际落库时，我会拆成计划、执行事件、早报草稿和发件箱四类记录，各自维护自己的状态，下面这张图只用来说明它们之间的推进关系。</p>
+<div class="language-text highlight"><span class="filename">Text Only</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a>planned → queued → running → draft(vN) → waiting_approval → approved → sending → sent
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos="2 "></span></a>                              ↑                 │                            │
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><a href="#__codelineno-1-3"><span class="linenos" data-linenos="3 "></span></a>                              └── 改稿生成新版本 ┘                            └→ uncertain（结果待核实）
+</code></pre></div>
+<p>真正落库时，我不会只保存一句「生成早报，执行中」。每个状态都要留下恢复下一步所需的信息。</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>需要持久化的字段</th>
+<th>重启后怎么接着做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>planned</code></td>
+<td>计划编号、<code>next_run_at</code>、有效期</td>
+<td>调度器扫描是否漏掉了本期</td>
+</tr>
+<tr>
+<td><code>queued</code></td>
+<td>事件编号、原定时间、去重键</td>
+<td>Worker 重新领取未处理事件</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>当前步骤、<code>claim_token</code>、租约到期时间</td>
+<td>租约过期后允许新的 Worker 接手</td>
+</tr>
+<tr>
+<td><code>draft(vN)</code></td>
+<td>正文引用、查询快照、版本号、改稿请求号</td>
+<td>复用已经生成的正文，不重新调模型</td>
+</tr>
+<tr>
+<td><code>waiting_approval</code></td>
+<td>版本、目标群、等待确认的用户</td>
+<td>从通知卡片带回版本和目标群</td>
+</tr>
+<tr>
+<td><code>approved</code></td>
+<td>确认人、确认时间、确认版本</td>
+<td>同一事务写入发件箱</td>
+</tr>
+<tr>
+<td><code>sending</code></td>
+<td><code>send_id</code>、<code>claim_token</code>、租约、尝试次数、开始时间</td>
+<td>根据回执完成，超时先进入结果核实，不能无条件重发</td>
+</tr>
+<tr>
+<td><code>sent / uncertain</code></td>
+<td>回执，或最后一次调用信息</td>
+<td>已完成就结束，未知就查询或人工核实</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://img.zhengyua.cn/image20261220010236369.svg?image"><img loading="lazy" alt="同一期早报从计划到投递经过多个可恢复状态。claim_token 防止旧 Worker 写回，version 绑定用户确认的草稿，send_id 绑定一次业务投递。" src="https://img.zhengyua.cn/image20261220010236369.svg?image" /></a></p>
+<p><code>waiting_approval</code> 也要有有效期。早报过了当天仍未确认，就应该自动过期，不能让几天前的通知卡片继续批准旧内容。</p>
+<p>这里有三个编号不能混用。</p>
+<ul>
+<li><code>claim_token</code> 表示这次由哪个 Worker 持有任务。Worker 超时后，新的 Worker 接手时必须换一个 token。写回时同时检查 token 仍匹配且租约没有过期，旧 Worker 即使恢复，也不能再写回进度。查日志和调模型这种长任务还要定期续租，不能把正常执行误判成超时</li>
+<li><code>version</code> 表示用户看到并确认的是哪一版草稿。第一版卡片不能批准第二版内容</li>
+<li><code>send_id</code> 表示要完成哪一次业务投递。审批成功、写入发件箱时就固定下来，同一份早报重试时沿用它，接收方才能把重试识别为同一件事</li>
+</ul>
+<p>这三个编号分别解决接管、审批和外发三个问题。把它们合并成一个 <code>task_id</code>，短期看起来省事，出故障时就很难判断到底是旧 Worker 写回了进度，还是旧版本被批准，或者消息被当成了新的投递。</p>
+<h2 id="3-写草稿失败了还要重新调一次模型吗">3. 写草稿失败了，还要重新调一次模型吗？<a class="headerlink" href="#3-写草稿失败了还要重新调一次模型吗" title="Permanent link">&para;</a></h2>
+<p>比如查日志花了两分钟，模型整理早报又花了一分钟，最后写入草稿库时失败了。恢复后，如果唯一能找到的记录是「生成早报，执行中」，很可能得从查日志开始再跑一遍。</p>
+<p><a href="https://temporal.io/blog/the-durable-execution-behind-always-on-agents">Temporal 对常驻 Agent 的实现分析</a>提供了一个切入点。由 Workflow 负责执行顺序和等待，把查询、模型调用、写入等涉及外部系统的操作放到 Activity 里。</p>
+<p>可以把这段流程写得很简单。</p>
+<div class="language-text highlight"><span class="filename">Text Only</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a>snapshot_ref = query_activity(time_range, query_id)
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a>draft = model_activity(snapshot_ref, prompt_version)
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos="3 "></span></a>save_activity(draft, briefing_id, request_id)
+</code></pre></div>
+<p>Workflow 只负责决定下一步做什么，并保存每一步的结果。<code>query_activity</code>、<code>model_activity</code> 和 <code>save_activity</code> 才负责访问外部系统。这样写库失败时，恢复逻辑可以从 <code>save_activity</code> 开始，而不是重新查询和生成。</p>
+<p>这不要求所有业务都引入 Temporal。流程短、等待少时，数据库事务、Cron 和发件箱已经够用。跨天等待、需要接收用户信号、步骤多且经常从中间恢复时，可以让 Workflow 管编排和等待，业务表继续保存草稿版本、审批状态和发件箱记录。两者解决的是不同层次的问题。</p>
+<p><a href="https://img.zhengyua.cn/image20261220001417662.svg?image"><img loading="lazy" alt="查日志耗时两分钟，生成正文耗时一分钟。三步放进一个 Activity，写库失败会导致整段重试。分别保存前两步结果后，只需重试写草稿。时间为示例。" src="https://img.zhengyua.cn/image20261220001417662.svg?image" /></a></p>
+<p>Temporal 恢复执行时，会根据事件历史重放 Workflow 的逻辑。已经记录完成的 Activity 可以直接复用结果。如果把查日志、调模型、写草稿全包进一个 Activity，最后一步写库失败，重试的单位也就变成了这一整段。</p>
+<p>假如草稿已经写进去了，只是响应丢了呢？我会在更新当前草稿的同一个事务里，另外存一条改稿记录，用「本期编号 + 改稿请求号」唯一确定对应的版本。写当前草稿时还要带上 <code>expected_version</code>，只有当前版本仍然符合预期才允许更新。这样即使第二版已经写好了，第一版的写入请求又重试了一次，也只会查回第一版，当前草稿仍然是第二版。</p>
+<p>对 Agent 来说，单独保存模型输出还有个比省 Token 更重要的收益。<strong>同一份输入再生成一次，拿到的可能已经是另一份早报了。</strong></p>
+<p>举个容易踩坑的例子。假如查询结果只存在某个沙箱的 <code>/tmp/report.json</code>，Activity 返回的也只有这个路径，沙箱一回收，下一次就算恢复了路径，也读不到文件。对于一份早报，把结果快照存到持久化存储里就够了。换成要接着改一个写了一半的工程，才需要进一步考虑工作区怎么恢复。</p>
+<p>类似的能力也开始出现在 Agent SDK 里。Vercel 在 2026 年 12 月 16 日发布的 <a href="https://vercel.com/changelog/harnessagent-v2-durable-execution">HarnessAgent v2</a> 支持跨进程恢复会话，另一个进程也能追加指令、取消运行。启用时要给 Agent 稳定的 <code>id</code>，并配置持久化的 <code>world</code>。</p>
+<p>回头再看上面说的「已经记录完成」。如果外部操作已经发生，工作流还没记下结果，按<a href="https://docs.temporal.io/activity-definition#idempotency">重试策略</a>，这个操作仍有可能再执行一次。</p>
+<p>对查日志来说，可能只是多花了两分钟。换成发消息呢？</p>
+<h2 id="4-做个实验群里到底会收到几份早报">4. 做个实验，群里到底会收到几份早报？<a class="headerlink" href="#4-做个实验群里到底会收到几份早报" title="Permanent link">&para;</a></h2>
+<p>消息已经发出去了，对方也收到了。就在本地准备记录「发送成功」时，进程挂了。</p>
+<p><a href="https://img.zhengyua.cn/image20261220001417664.svg?image"><img loading="lazy" alt="接收方已提交消息一，发送进程退出，本地回执仍为空。接收方按编号去重时，沿用发送编号返回原回执，换新编号会新增消息二。" src="https://img.zhengyua.cn/image20261220001417664.svg?image" /></a></p>
+<p>我用 Python 和两个独立的 SQLite 数据库模拟了一下。发送方的发件箱里只有一份确认过的早报，接收方每成功插入一行，就算收到一份。</p>
+<p>第一次执行时，刻意让发送进程在下面这个位置退出。</p>
+<div class="language-python highlight"><span class="filename">Python</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos="1 "></span></a><span class="n">receipt</span> <span class="o">=</span> <span class="n">deliver</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span>  <span class="c1"># 接收方已提交，回执只在当前进程里</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos="2 "></span></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><a href="#__codelineno-3-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">if</span> <span class="n">attempt</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><a href="#__codelineno-3-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="n">os</span><span class="o">.</span><span class="n">_exit</span><span class="p">(</span><span class="mi">75</span><span class="p">)</span>              <span class="c1"># 模拟进程突然退出</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><a href="#__codelineno-3-5"><span class="linenos" data-linenos="5 "></span></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><a href="#__codelineno-3-6"><span class="linenos" data-linenos="6 "></span></a><span class="n">sender</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"UPDATE outbox SET receipt = ? WHERE send_id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="n">send_id</span><span class="p">))</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><a href="#__codelineno-3-7"><span class="linenos" data-linenos="7 "></span></a><span class="n">sender</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+</code></pre></div>
+<p>此时三组实验的状态完全一样。接收方有 1 条消息，发送方的回执是 <code>NULL</code>。</p>
+<p>再启动一个新进程，读取未拿到回执的记录，重试一次。表里的回执是接收方返回的消息编号。写入第一条时返回 1，重复请求命中已有记录也返回 1，新增第二条才返回 2。</p>
+<table>
+<thead>
+<tr>
+<th>发送方重试时</th>
+<th>接收方怎么处理</th>
+<th style="text-align: right;">最终收到</th>
+<th style="text-align: right;">本地最终记录的回执</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沿用原编号</td>
+<td>每次都新增</td>
+<td style="text-align: right;">2 份</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>沿用原编号</td>
+<td>按编号去重</td>
+<td style="text-align: right;">1 份</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>换了一个新编号</td>
+<td>按编号去重</td>
+<td style="text-align: right;">2 份</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>第三组很值得注意。接收方明明已经做了幂等，怎么还是收到了两份？</p>
+<p>拿第二组的编号举个例子。</p>
+<div class="language-text highlight"><span class="filename">Text Only</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos="1 "></span></a>morning/2026-12-19/team-a/v1
+</code></pre></div>
+<p>它标识的是 12 月 19 日发给 A 组的第一版早报。第一次和第二次请求，想完成的都是这一次发送。</p>
+<p>第三组第一次发送时给编号加了 <code>/try-1</code>，重试时又换成了 <code>/try-2</code>。在接收方看来，这就是两次不同的发送。这里的 <code>key</code> 就是接收方拿来判重的业务键，第二组沿用 <code>send_id</code>，第三组把尝试次数也拼了进去。</p>
+<p>这里刚好和前面 Worker 领取任务的例子相反。<strong>换人接手，领取编号要换。同一份早报重发，发送编号要沿用发件箱里那一个。</strong> 至于这是第几次尝试，另外记到日志里就好。</p>
+<p>这次实验里，后两组通过接收方的唯一约束，把判重和入库放在了一起。真实的消息平台能不能做到这一点，还得看它支不支持幂等、能把编号保留多久。</p>
+<details class="example">
+<summary>本地复现三组实验（Python 3）</summary>
+<p>将下方代码保存为 <code>replay.py</code>，在可写目录中运行 <code>python3 replay.py</code>。只用标准库，要求 SQLite 3.24 或更新版本。两端分别使用临时数据库，不会发送真实消息。</p>
+<p>每组输出两行。第一次进程按预期退出，退出码为 75。第二次看 <code>received</code> 列，三组结果依次为 2、1、2。</p>
+<div class="language-python highlight"><span class="filename">Python</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><a href="#__codelineno-5-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="sd">"""Run with python3 replay.py. Two SQLite files simulate two independent services."""</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><a href="#__codelineno-5-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><a href="#__codelineno-5-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><a href="#__codelineno-5-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><a href="#__codelineno-5-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><a href="#__codelineno-5-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><a href="#__codelineno-5-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">closing</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><a href="#__codelineno-5-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><a href="#__codelineno-5-9"><span class="linenos" data-linenos=" 9 "></span></a>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a><a href="#__codelineno-5-10"><span class="linenos" data-linenos="10 "></span></a><span class="n">SCRIPT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a><a href="#__codelineno-5-11"><span class="linenos" data-linenos="11 "></span></a><span class="n">SEND_ID</span> <span class="o">=</span> <span class="s2">"morning/2026-12-19/team-a/v1"</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a><a href="#__codelineno-5-12"><span class="linenos" data-linenos="12 "></span></a><span class="n">BODY</span> <span class="o">=</span> <span class="s2">"今日简报（已确认的第 1 版）"</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><a href="#__codelineno-5-13"><span class="linenos" data-linenos="13 "></span></a>
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a><a href="#__codelineno-5-14"><span class="linenos" data-linenos="14 "></span></a>
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a><a href="#__codelineno-5-15"><span class="linenos" data-linenos="15 "></span></a><span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">body</span><span class="p">):</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a><a href="#__codelineno-5-16"><span class="linenos" data-linenos="16 "></span></a>    <span class="k">with</span> <span class="n">closing</span><span class="p">(</span><span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"receiver.db"</span><span class="p">))</span> <span class="k">as</span> <span class="n">receiver</span><span class="p">:</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17"></a><a href="#__codelineno-5-17"><span class="linenos" data-linenos="17 "></span></a>        <span class="n">receiver</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO inbox (op_key, body) VALUES (?, ?) ON CONFLICT DO NOTHING"</span><span class="p">,</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18"></a><a href="#__codelineno-5-18"><span class="linenos" data-linenos="18 "></span></a>                         <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">body</span><span class="p">))</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19"></a><a href="#__codelineno-5-19"><span class="linenos" data-linenos="19 "></span></a>        <span class="n">receiver</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20"></a><a href="#__codelineno-5-20"><span class="linenos" data-linenos="20 "></span></a>        <span class="k">return</span> <span class="n">receiver</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT max(id) FROM inbox WHERE op_key = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">key</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21"></a><a href="#__codelineno-5-21"><span class="linenos" data-linenos="21 "></span></a>
+<a id="__codelineno-5-22" name="__codelineno-5-22"></a><a href="#__codelineno-5-22"><span class="linenos" data-linenos="22 "></span></a>
+<a id="__codelineno-5-23" name="__codelineno-5-23"></a><a href="#__codelineno-5-23"><span class="linenos" data-linenos="23 "></span></a><span class="k">def</span><span class="w"> </span><span class="nf">worker</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">attempt</span><span class="p">):</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24"></a><a href="#__codelineno-5-24"><span class="linenos" data-linenos="24 "></span></a>    <span class="k">with</span> <span class="n">closing</span><span class="p">(</span><span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"sender.db"</span><span class="p">))</span> <span class="k">as</span> <span class="n">sender</span><span class="p">:</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25"></a><a href="#__codelineno-5-25"><span class="linenos" data-linenos="25 "></span></a>        <span class="n">send_id</span><span class="p">,</span> <span class="n">body</span> <span class="o">=</span> <span class="n">sender</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26"></a><a href="#__codelineno-5-26"><span class="linenos" data-linenos="26 "></span></a>            <span class="s2">"SELECT send_id, body FROM outbox WHERE receipt IS NULL"</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27"></a><a href="#__codelineno-5-27"><span class="linenos" data-linenos="27 "></span></a>        <span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28"></a><a href="#__codelineno-5-28"><span class="linenos" data-linenos="28 "></span></a>        <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">send_id</span><span class="si">}</span><span class="s2">/try-</span><span class="si">{</span><span class="n">attempt</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"new-key"</span> <span class="k">else</span> <span class="n">send_id</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29"></a><a href="#__codelineno-5-29"><span class="linenos" data-linenos="29 "></span></a>        <span class="n">receipt</span> <span class="o">=</span> <span class="n">deliver</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30"></a><a href="#__codelineno-5-30"><span class="linenos" data-linenos="30 "></span></a>        <span class="k">if</span> <span class="n">attempt</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31"></a><a href="#__codelineno-5-31"><span class="linenos" data-linenos="31 "></span></a>            <span class="n">os</span><span class="o">.</span><span class="n">_exit</span><span class="p">(</span><span class="mi">75</span><span class="p">)</span>  <span class="c1"># 对方已提交，本地还没有记下回执</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32"></a><a href="#__codelineno-5-32"><span class="linenos" data-linenos="32 "></span></a>        <span class="n">sender</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"UPDATE outbox SET receipt = ? WHERE send_id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="n">send_id</span><span class="p">))</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33"></a><a href="#__codelineno-5-33"><span class="linenos" data-linenos="33 "></span></a>        <span class="n">sender</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34"></a><a href="#__codelineno-5-34"><span class="linenos" data-linenos="34 "></span></a>
+<a id="__codelineno-5-35" name="__codelineno-5-35"></a><a href="#__codelineno-5-35"><span class="linenos" data-linenos="35 "></span></a>
+<a id="__codelineno-5-36" name="__codelineno-5-36"></a><a href="#__codelineno-5-36"><span class="linenos" data-linenos="36 "></span></a><span class="k">def</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+<a id="__codelineno-5-37" name="__codelineno-5-37"></a><a href="#__codelineno-5-37"><span class="linenos" data-linenos="37 "></span></a>    <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="n">SCRIPT</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">as</span> <span class="n">folder</span><span class="p">,</span> \
+<a id="__codelineno-5-38" name="__codelineno-5-38"></a><a href="#__codelineno-5-38"><span class="linenos" data-linenos="38 "></span></a>         <span class="n">closing</span><span class="p">(</span><span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"sender.db"</span><span class="p">))</span> <span class="k">as</span> <span class="n">sender</span><span class="p">,</span> \
+<a id="__codelineno-5-39" name="__codelineno-5-39"></a><a href="#__codelineno-5-39"><span class="linenos" data-linenos="39 "></span></a>         <span class="n">closing</span><span class="p">(</span><span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"receiver.db"</span><span class="p">))</span> <span class="k">as</span> <span class="n">receiver</span><span class="p">:</span>
+<a id="__codelineno-5-40" name="__codelineno-5-40"></a><a href="#__codelineno-5-40"><span class="linenos" data-linenos="40 "></span></a>        <span class="c1"># 审批已经结束，发送方只存一条带版本的已确认消息。</span>
+<a id="__codelineno-5-41" name="__codelineno-5-41"></a><a href="#__codelineno-5-41"><span class="linenos" data-linenos="41 "></span></a>        <span class="n">sender</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"CREATE TABLE outbox (send_id TEXT PRIMARY KEY, body TEXT, receipt INTEGER)"</span><span class="p">)</span>
+<a id="__codelineno-5-42" name="__codelineno-5-42"></a><a href="#__codelineno-5-42"><span class="linenos" data-linenos="42 "></span></a>        <span class="n">sender</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO outbox VALUES (?, ?, NULL)"</span><span class="p">,</span> <span class="p">(</span><span class="n">SEND_ID</span><span class="p">,</span> <span class="n">BODY</span><span class="p">))</span>
+<a id="__codelineno-5-43" name="__codelineno-5-43"></a><a href="#__codelineno-5-43"><span class="linenos" data-linenos="43 "></span></a>        <span class="n">sender</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<a id="__codelineno-5-44" name="__codelineno-5-44"></a><a href="#__codelineno-5-44"><span class="linenos" data-linenos="44 "></span></a>        <span class="n">constraint</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"local-only"</span> <span class="k">else</span> <span class="s2">"UNIQUE"</span>
+<a id="__codelineno-5-45" name="__codelineno-5-45"></a><a href="#__codelineno-5-45"><span class="linenos" data-linenos="45 "></span></a>        <span class="n">receiver</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CREATE TABLE inbox (id INTEGER PRIMARY KEY, op_key TEXT </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">, body TEXT)"</span><span class="p">)</span>
+<a id="__codelineno-5-46" name="__codelineno-5-46"></a><a href="#__codelineno-5-46"><span class="linenos" data-linenos="46 "></span></a>        <span class="k">for</span> <span class="n">attempt</span><span class="p">,</span> <span class="n">exit_code</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">75</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]:</span>
+<a id="__codelineno-5-47" name="__codelineno-5-47"></a><a href="#__codelineno-5-47"><span class="linenos" data-linenos="47 "></span></a>            <span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="n">SCRIPT</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">attempt</span><span class="p">)],</span> <span class="n">cwd</span><span class="o">=</span><span class="n">folder</span><span class="p">)</span>
+<a id="__codelineno-5-48" name="__codelineno-5-48"></a><a href="#__codelineno-5-48"><span class="linenos" data-linenos="48 "></span></a>            <span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">returncode</span> <span class="o">==</span> <span class="n">exit_code</span>
+<a id="__codelineno-5-49" name="__codelineno-5-49"></a><a href="#__codelineno-5-49"><span class="linenos" data-linenos="49 "></span></a>            <span class="n">receipt</span> <span class="o">=</span> <span class="n">sender</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT receipt FROM outbox"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-5-50" name="__codelineno-5-50"></a><a href="#__codelineno-5-50"><span class="linenos" data-linenos="50 "></span></a>            <span class="n">deliveries</span> <span class="o">=</span> <span class="n">receiver</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT op_key, body FROM inbox ORDER BY id"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<a id="__codelineno-5-51" name="__codelineno-5-51"></a><a href="#__codelineno-5-51"><span class="linenos" data-linenos="51 "></span></a>            <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">deliveries</span><span class="p">]</span>
+<a id="__codelineno-5-52" name="__codelineno-5-52"></a><a href="#__codelineno-5-52"><span class="linenos" data-linenos="52 "></span></a>            <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">body</span> <span class="o">==</span> <span class="n">BODY</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">body</span> <span class="ow">in</span> <span class="n">deliveries</span><span class="p">)</span>
+<a id="__codelineno-5-53" name="__codelineno-5-53"></a><a href="#__codelineno-5-53"><span class="linenos" data-linenos="53 "></span></a>            <span class="k">assert</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">),</span> <span class="n">receipt</span><span class="p">)</span> <span class="o">==</span> <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">attempt</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">expected</span><span class="p">))</span>
+<a id="__codelineno-5-54" name="__codelineno-5-54"></a><a href="#__codelineno-5-54"><span class="linenos" data-linenos="54 "></span></a>            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">keys</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="n">attempt</span> <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"new-key"</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-5-55" name="__codelineno-5-55"></a><a href="#__codelineno-5-55"><span class="linenos" data-linenos="55 "></span></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mode</span><span class="si">:</span><span class="s2">11</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">attempt</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">exit_code</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">receipt</span><span class="p">)</span><span class="si">:</span><span class="s2">&gt;7</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">keys</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-5-56" name="__codelineno-5-56"></a><a href="#__codelineno-5-56"><span class="linenos" data-linenos="56 "></span></a>
+<a id="__codelineno-5-57" name="__codelineno-5-57"></a><a href="#__codelineno-5-57"><span class="linenos" data-linenos="57 "></span></a>
+<a id="__codelineno-5-58" name="__codelineno-5-58"></a><a href="#__codelineno-5-58"><span class="linenos" data-linenos="58 "></span></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-5-59" name="__codelineno-5-59"></a><a href="#__codelineno-5-59"><span class="linenos" data-linenos="59 "></span></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+<a id="__codelineno-5-60" name="__codelineno-5-60"></a><a href="#__codelineno-5-60"><span class="linenos" data-linenos="60 "></span></a>        <span class="n">worker</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
+<a id="__codelineno-5-61" name="__codelineno-5-61"></a><a href="#__codelineno-5-61"><span class="linenos" data-linenos="61 "></span></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-5-62" name="__codelineno-5-62"></a><a href="#__codelineno-5-62"><span class="linenos" data-linenos="62 "></span></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"mode        try exit  receipt  received  keys"</span><span class="p">)</span>
+<a id="__codelineno-5-63" name="__codelineno-5-63"></a><a href="#__codelineno-5-63"><span class="linenos" data-linenos="63 "></span></a>        <span class="n">test</span><span class="p">(</span><span class="s2">"local-only"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-5-64" name="__codelineno-5-64"></a><a href="#__codelineno-5-64"><span class="linenos" data-linenos="64 "></span></a>        <span class="n">test</span><span class="p">(</span><span class="s2">"stable-key"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-5-65" name="__codelineno-5-65"></a><a href="#__codelineno-5-65"><span class="linenos" data-linenos="65 "></span></a>        <span class="n">test</span><span class="p">(</span><span class="s2">"new-key"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h3 id="41-重试能保证什么">4.1 重试能保证什么？<a class="headerlink" href="#41-重试能保证什么" title="Permanent link">&para;</a></h3>
+<p>这次实验能说明一件事。发送方的本地状态和接收方的实际状态，可能在进程退出的瞬间分开。持久化 Workflow 能让发送任务重新被找到，却不能凭空知道对方到底有没有处理请求。</p>
+<p>我会按下面的情况决定重试策略。</p>
+<table>
+<thead>
+<tr>
+<th>能确认的情况</th>
+<th>接收方能力</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>明确没有发出</td>
+<td>任意</td>
+<td>沿用原 <code>send_id</code> 直接重试</td>
+</tr>
+<tr>
+<td>明确被拒收，例如权限或目标不存在</td>
+<td>任意</td>
+<td>标记失败，不自动重试</td>
+</tr>
+<tr>
+<td>结果未知</td>
+<td>支持稳定幂等键</td>
+<td>在幂等窗口内沿用原 <code>send_id</code> 重试，接收方返回原回执</td>
+</tr>
+<tr>
+<td>结果未知</td>
+<td>可以查询发送结果</td>
+<td>先等待并查询，避免因最终一致的空结果立刻补发</td>
+</tr>
+<tr>
+<td>结果未知</td>
+<td>既不能去重，也不能查询</td>
+<td>标记为 <code>uncertain</code>，人工核实后再补发或取消</td>
+</tr>
+</tbody>
+</table>
+<p>因此，Agent Runtime 能保证的是本地任务状态可恢复，外部调用通常是至少一次或结果未知，业务效果是否重复取决于幂等键和接收方去重。把 Activity 重试次数调得更高，不会自动得到「只发送一次」的保证。</p>
+<p>发送 Activity 如果超时或进程退出，也应该按结果未知处理。对于不能确认幂等的外部发送，我会关闭 Activity 的自动重试，避免框架在没有结果时直接再发一遍。在代码里，我会把未知结果单独保存，而不是把它当成普通失败。</p>
+<div class="language-text highlight"><span class="filename">Text Only</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><a href="#__codelineno-6-1"><span class="linenos" data-linenos=" 1 "></span></a>try:
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><a href="#__codelineno-6-2"><span class="linenos" data-linenos=" 2 "></span></a>    result = send_activity(body, send_id, maximum_attempts=1)
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><a href="#__codelineno-6-3"><span class="linenos" data-linenos=" 3 "></span></a>except TimeoutOrCrash:
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><a href="#__codelineno-6-4"><span class="linenos" data-linenos=" 4 "></span></a>    mark_uncertain(send_id)
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><a href="#__codelineno-6-5"><span class="linenos" data-linenos=" 5 "></span></a>    # 单进程直接退出时，由重启后的 Worker 扫描滞留的 sending 记录补上这一步
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a><a href="#__codelineno-6-6"><span class="linenos" data-linenos=" 6 "></span></a>    reconcile_or_ask_user(send_id)
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a><a href="#__codelineno-6-7"><span class="linenos" data-linenos=" 7 "></span></a>else:
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a><a href="#__codelineno-6-8"><span class="linenos" data-linenos=" 8 "></span></a>    if result.status == "sent":
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a><a href="#__codelineno-6-9"><span class="linenos" data-linenos=" 9 "></span></a>        mark_sent(result.receipt)
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a><a href="#__codelineno-6-10"><span class="linenos" data-linenos="10 "></span></a>    elif result.status == "retryable_not_sent":
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a><a href="#__codelineno-6-11"><span class="linenos" data-linenos="11 "></span></a>        retry_with_same_send_id()
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a><a href="#__codelineno-6-12"><span class="linenos" data-linenos="12 "></span></a>    elif result.status == "permanent_failed":
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a><a href="#__codelineno-6-13"><span class="linenos" data-linenos="13 "></span></a>        mark_failed(result.reason)
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a><a href="#__codelineno-6-14"><span class="linenos" data-linenos="14 "></span></a>    else:
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a><a href="#__codelineno-6-15"><span class="linenos" data-linenos="15 "></span></a>        mark_uncertain(send_id)
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a><a href="#__codelineno-6-16"><span class="linenos" data-linenos="16 "></span></a>        reconcile_or_ask_user(send_id)
+</code></pre></div>
+<p>这里的 <code>send_id</code> 需要在发件箱里长期保留，自动重试截止时间也必须短于消息平台的幂等窗口。超过这个窗口后，仍然不能查询结果的消息，就不能交给重试次数来解决，只能进入人工核实流程。</p>
+<h2 id="5-我会挑哪几个时间点重启服务">5. 我会挑哪几个时间点重启服务？<a class="headerlink" href="#5-我会挑哪几个时间点重启服务" title="Permanent link">&para;</a></h2>
+<p>前面做实验时，发件箱里已经有了一份确认过的正文。假如重启以后只剩最初那句「帮我整理一份早报」，Agent 可能又查了一批数据，重新写了一遍。结果消息只发了一次，发出去的内容我却没看过。</p>
+<p>所以如果让我验收这样一个 Agent，我会专门挑三个时间点重启服务。</p>
+<ul>
+<li>早上九点快到了，重启后还记不记得今天该出早报</li>
+<li>我已经看过草稿了，重启后点确认，发出去的是不是我看到的那一份</li>
+<li>群里刚收到消息，本地还没来得及记下回执，重启后会不会再发一遍</li>
+</ul>
+<p>这三次里，我最关心第二次。早报晚几分钟发，我大概率都注意不到。可如果每次点完确认，还得去群里看一眼它究竟发了哪一版，那我还不如自己转发。</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+    
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime">December 20, 2026 01:19:12</span>
+  </span>
+
+    
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Created">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime">December 20, 2026 01:19:12</span>
+  </span>
+
+    
+    
+    
+  </aside>
+
+
+  
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../%E4%BB%8E-chatgpt-intelligent-ui-%E7%9C%8B%E4%BB%80%E4%B9%88%E6%A0%B7%E7%9A%84%E5%9B%9E%E7%AD%94%E5%80%BC%E5%BE%97%E5%81%9A%E6%88%90%E4%B8%80%E4%B8%AA%E5%B7%A5%E5%85%B7/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 从 ChatGPT Intelligent UI 看，什么样的回答值得做成一个工具？">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                从 ChatGPT Intelligent UI 看，什么样的回答值得做成一个工具？
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2024–2026 catwithtudou
+    </div>
+  
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/catwithtudou" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/catwithtudou" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9zm-24.8 373.8h39.1L151.1 88h-42z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+  
+    
+  
+
+
+  
+    
+  
+
+
+
+  
+
+
+<h4>Cookie consent</h4>
+<p>We use cookies to recognize your repeated visits and preferences, as well as to measure the effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="analytics" checked>
+          <span class="task-list-indicator"></span>
+          Google Analytics
+        </label>
+      </li>
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="github" checked>
+          <span class="task-list-indicator"></span>
+          GitHub
+        </label>
+      </li>
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Manage settings</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    <script id="__config" type="application/json">{"base": "../../../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.prune", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.tabs.link", "content.code.annotation", "content.code.copy", "content.code.select", "header.autohide"], "search": "../../../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.f13b1293.min.js"></script>
+      
+        <script src="../../../../../javascripts/home.js?v=20261014"></script>
+      
+        <script src="../../../../../javascripts/search.js?v=20261014"></script>
+      
+        <script src="../../../../../javascripts/updates.js?v=20261014"></script>
+      
+        <script src="../../../../../javascripts/mathjax.js?v=20261014"></script>
+      
+        <script src="../../../../../assets/document_dates/tippy/popper.min.js"></script>
+      
+        <script src="../../../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../../../assets/document_dates/core/md5.min.js"></script>
+      
+        <script src="../../../../../assets/document_dates/core/default.config.js"></script>
+      
+        <script src="../../../../../assets/document_dates/core/utils.js"></script>
+      
+        <script src="../../../../../assets/document_dates/core/core.js"></script>
+      
+    
+  </body>
+</html>
