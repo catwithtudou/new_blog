@@ -61,17 +61,17 @@
     
       <link rel="stylesheet" href="../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../assets/document_dates/tippy/tippy.css">
+      <link rel="stylesheet" href="../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../assets/document_dates/tippy/shift-away.css">
+    
+      <link rel="stylesheet" href="../assets/document_dates/tippy/scale.css">
     
       <link rel="stylesheet" href="../assets/document_dates/tippy/light.css">
     
       <link rel="stylesheet" href="../assets/document_dates/tippy/material.css">
     
-      <link rel="stylesheet" href="../assets/document_dates/tippy/scale.css">
-    
-      <link rel="stylesheet" href="../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../assets/document_dates/core/core.css">
     
@@ -1474,7 +1474,7 @@
     <div class="article-card">
         <a class="card-header" href="/new_blog/blog/2026/12/19/always-on-agent-%E6%98%AF%E6%80%8E%E4%B9%88%E8%BF%9E%E7%BB%AD%E5%B7%A5%E4%BD%9C%E5%87%A0%E4%B8%AA%E6%9C%88%E7%9A%84/" target="_blank">
             <div class="card-title">Always-on Agent 是怎么连续工作几个月的？</div>
-            <time class="dd-timeago card-date" datetime="2026-12-20T01:19:12+08:00">2026-12-20</time>
+            <time class="dd-timeago card-date" datetime="2026-12-20T11:30:13+08:00">2026-12-20</time>
         </a>
         <div class="card-body">
             <div class="card-summary">0. Insight  - Agent 每天都在工作，单次运行可能只有几分钟。 早上写好草稿就可以结束这次运行，等到下午用户确认时，完全可以换个进程接手  - 保存对话能接着聊，保存任务进度才能接着做。 哪一期还没跑、写到了哪一版、这一版能发给谁，都得有地方查  - 失败后要重做多少事，取决于上次把结果存到了哪一步。 把查日志、调模型、写草稿放在一起重试，最后一步写库失败，连写好的正文都可能换一份  - 本地没记下回执，群里可能已经收到了消息。 用两个 SQLite 数据库模拟了一次进程重启，即使接收方按编号去重，重试时换了编号，同一份早报依然会收到两次  这句话只交代一次，任务可能会跑上好几个月。  假设某天早上我收到了草稿，十一点后台服务发版，下午两点多才想起来点「确认发送」。  早上写稿的进程早就退出了。下午接手的进程怎么知道我确认的是哪份早报？   1. 先把「一直在线」拆开看  Anthropic 在 Building always-on agents 里区分了两个概念。一次唤醒后集中处理事情的过程叫 Run。几次 Run 可以共用一段会话，也就是 Session，里面记录了对话和工具调用。</div>
@@ -1493,7 +1493,7 @@
     <div class="article-card">
         <a class="card-header" href="/new_blog/blog/2026/12/19/%E4%BB%8E-chatgpt-intelligent-ui-%E7%9C%8B%E4%BB%80%E4%B9%88%E6%A0%B7%E7%9A%84%E5%9B%9E%E7%AD%94%E5%80%BC%E5%BE%97%E5%81%9A%E6%88%90%E4%B8%80%E4%B8%AA%E5%B7%A5%E5%85%B7/" target="_blank">
             <div class="card-title">从 ChatGPT Intelligent UI 看，什么样的回答值得做成一个工具？</div>
-            <time class="dd-timeago card-date" datetime="2026-12-20T01:19:12+08:00">2026-12-20</time>
+            <time class="dd-timeago card-date" datetime="2026-12-20T11:30:13+08:00">2026-12-20</time>
         </a>
         <div class="card-body">
             <div class="card-summary">0. Insight  - 有些工具只用十分钟，却值得跟着回答一起生成。 比如调整首页推荐接口的超时时间，看完整体数据，我还想单独给新用户多等 200ms，看看有多少请求能拿到个性化推荐  - 试参数时，连模型都不用再调。 两个人群、17 档超时时间，提前算好 34 个计数和两组请求总数，就够来回试了  - 用户已经改了参数，模型可能还停在第一轮对话。 追问「剩下这 40 次请求为什么这么慢」时，要把当时的人群、实际生效的超时时间和样本编号一起带回去  - 模型还在生成界面时，用户可能已经操作起来了。 ChatGPT 在服务端增量编译，客户端更新界面时还得保留用户刚改过的状态  最近看了 OpenAI 的 How we built Intelligent UI in ChatGPT，我在想，平时用 Agent 查数据，什么情况下我会希望它顺便给我做个页面？   1. 一个可能只用十分钟的工具  假设我们想让 App 首页加载得快一点。首页有个推荐接口，原来最多等 1 秒，能拿到结果就展示个性化推荐，超时就用默认内容兜底。  拿一组模拟的请求日志回放一下。昨天能拿到推荐结果的 10 万次请求里，有 680 次会改走兜底，占 0.68%。  单看这个数，我觉得还好。再按新老用户拆开看一下呢？</div>

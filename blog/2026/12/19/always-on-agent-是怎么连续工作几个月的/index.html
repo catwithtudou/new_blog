@@ -59,17 +59,17 @@
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/tippy.css">
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/shift-away.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/scale.css">
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/light.css">
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/material.css">
     
-      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/scale.css">
-    
-      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/core/core.css">
     
@@ -1865,7 +1865,7 @@
 <h2 id="1-先把一直在线拆开看">1. 先把「一直在线」拆开看<a class="headerlink" href="#1-先把一直在线拆开看" title="Permanent link">&para;</a></h2>
 <p>Anthropic 在 <a href="https://claude.com/resources/articles/building-always-on-agents">Building always-on agents</a> 里区分了两个概念。一次唤醒后集中处理事情的过程叫 <code>Run</code>。几次 Run 可以共用一段会话，也就是 <code>Session</code>，里面记录了对话和工具调用。</p>
 <p>放到早报里看，早上九点，Agent 查指标、看日志、整理草稿，发给我预览。这次 Run 到这里就可以结束了。</p>
-<p><a href="https://img.zhengyua.cn/image20261220001417665.svg?image"><img loading="lazy" alt="九点进程 A 生成草稿并保存。十一点发版，等确认的记录仍在。下午进程 B 校验用户确认，投递同一版并保存回执。时间仅作示意。" src="https://img.zhengyua.cn/image20261220001417665.svg?image" /></a></p>
+<p><a href="https://img.zhengyua.cn/image20261220112820423.svg?image"><img loading="lazy" alt="九点进程 A 生成草稿并保存。十一点发版，等确认的记录仍在。下午进程 B 校验用户确认，投递同一版并保存回执。时间仅作示意。" src="https://img.zhengyua.cn/image20261220112820423.svg?image" /></a></p>
 <p>中间这几个小时，既不用占着一个模型请求，也不用专门留一个进程给这份早报。下午要不要再调一次模型，得看我回了什么。</p>
 <ul>
 <li>如果我说「把昨晚两次报警合并一下，再说清楚影响范围」，需要模型继续分析，生成新版本</li>
@@ -1875,7 +1875,7 @@
 <p>所以，给 Agent 配一条每天九点执行的 Cron，只解决了最开始怎么唤醒它。要把整件事做完，还得处理后面陆续到来的消息。</p>
 <h2 id="2-服务重启以后哪些东西不能丢">2. 服务重启以后，哪些东西不能丢？<a class="headerlink" href="#2-服务重启以后哪些东西不能丢" title="Permanent link">&para;</a></h2>
 <p>Anthropic 提到了定时器、收件箱、记忆、权限和发件箱这五个组件。我试着把它们放进早报的处理流程里。</p>
-<p><a href="https://img.zhengyua.cn/image20261220001417663.svg?image"><img loading="lazy" alt="定时器和用户回复写入收件箱，Worker 领取事件，读取偏好、校验权限，持久化当期任务。确认后同一事务更新审批记录并写入发件箱，投递后记录回执。" src="https://img.zhengyua.cn/image20261220001417663.svg?image" /></a></p>
+<p><a href="https://img.zhengyua.cn/image20261220112820415.svg?image"><img loading="lazy" alt="定时器和用户回复写入收件箱，Worker 领取事件，读取偏好、校验权限，持久化当期任务。确认后同一事务更新审批记录并写入发件箱，投递后记录回执。" src="https://img.zhengyua.cn/image20261220112820415.svg?image" /></a></p>
 <p>这里我单独加了一份业务记录，保存每一期的草稿、版本、目标群和审批状态。比如收到一句「可以发了」，收件箱只能告诉我有这么一条消息。到底有没有待确认的早报、有几份，得去查这份记录。</p>
 <h3 id="21-定时器管将来要做的事收件箱管现在该做的事">2.1 定时器管将来要做的事，收件箱管现在该做的事<a class="headerlink" href="#21-定时器管将来要做的事收件箱管现在该做的事" title="Permanent link">&para;</a></h3>
 <p>同样是九点的早报没出来，有两种情况。</p>
@@ -1966,7 +1966,7 @@
 </tr>
 </tbody>
 </table>
-<p><a href="https://img.zhengyua.cn/image20261220010236369.svg?image"><img loading="lazy" alt="同一期早报从计划到投递经过多个可恢复状态。claim_token 防止旧 Worker 写回，version 绑定用户确认的草稿，send_id 绑定一次业务投递。" src="https://img.zhengyua.cn/image20261220010236369.svg?image" /></a></p>
+<p><a href="https://img.zhengyua.cn/image20261220112820422.svg?image"><img loading="lazy" alt="同一期早报从计划到投递经过多个可恢复状态。claim_token 防止旧 Worker 写回，version 绑定用户确认的草稿，send_id 绑定一次业务投递。" src="https://img.zhengyua.cn/image20261220112820422.svg?image" /></a></p>
 <p><code>waiting_approval</code> 也要有有效期。早报过了当天仍未确认，就应该自动过期，不能让几天前的通知卡片继续批准旧内容。</p>
 <p>这里有三个编号不能混用。</p>
 <ul>
@@ -1985,7 +1985,7 @@
 </code></pre></div>
 <p>Workflow 只负责决定下一步做什么，并保存每一步的结果。<code>query_activity</code>、<code>model_activity</code> 和 <code>save_activity</code> 才负责访问外部系统。这样写库失败时，恢复逻辑可以从 <code>save_activity</code> 开始，而不是重新查询和生成。</p>
 <p>这不要求所有业务都引入 Temporal。流程短、等待少时，数据库事务、Cron 和发件箱已经够用。跨天等待、需要接收用户信号、步骤多且经常从中间恢复时，可以让 Workflow 管编排和等待，业务表继续保存草稿版本、审批状态和发件箱记录。两者解决的是不同层次的问题。</p>
-<p><a href="https://img.zhengyua.cn/image20261220001417662.svg?image"><img loading="lazy" alt="查日志耗时两分钟，生成正文耗时一分钟。三步放进一个 Activity，写库失败会导致整段重试。分别保存前两步结果后，只需重试写草稿。时间为示例。" src="https://img.zhengyua.cn/image20261220001417662.svg?image" /></a></p>
+<p><a href="https://img.zhengyua.cn/image20261220112820414.svg?image"><img loading="lazy" alt="查日志耗时两分钟，生成正文耗时一分钟。三步放进一个 Activity，写库失败会导致整段重试。分别保存前两步结果后，只需重试写草稿。时间为示例。" src="https://img.zhengyua.cn/image20261220112820414.svg?image" /></a></p>
 <p>Temporal 恢复执行时，会根据事件历史重放 Workflow 的逻辑。已经记录完成的 Activity 可以直接复用结果。如果把查日志、调模型、写草稿全包进一个 Activity，最后一步写库失败，重试的单位也就变成了这一整段。</p>
 <p>假如草稿已经写进去了，只是响应丢了呢？我会在更新当前草稿的同一个事务里，另外存一条改稿记录，用「本期编号 + 改稿请求号」唯一确定对应的版本。写当前草稿时还要带上 <code>expected_version</code>，只有当前版本仍然符合预期才允许更新。这样即使第二版已经写好了，第一版的写入请求又重试了一次，也只会查回第一版，当前草稿仍然是第二版。</p>
 <p>对 Agent 来说，单独保存模型输出还有个比省 Token 更重要的收益。<strong>同一份输入再生成一次，拿到的可能已经是另一份早报了。</strong></p>
@@ -1995,7 +1995,7 @@
 <p>对查日志来说，可能只是多花了两分钟。换成发消息呢？</p>
 <h2 id="4-做个实验群里到底会收到几份早报">4. 做个实验，群里到底会收到几份早报？<a class="headerlink" href="#4-做个实验群里到底会收到几份早报" title="Permanent link">&para;</a></h2>
 <p>消息已经发出去了，对方也收到了。就在本地准备记录「发送成功」时，进程挂了。</p>
-<p><a href="https://img.zhengyua.cn/image20261220001417664.svg?image"><img loading="lazy" alt="接收方已提交消息一，发送进程退出，本地回执仍为空。接收方按编号去重时，沿用发送编号返回原回执，换新编号会新增消息二。" src="https://img.zhengyua.cn/image20261220001417664.svg?image" /></a></p>
+<p><a href="https://img.zhengyua.cn/image20261220112820420.svg?image"><img loading="lazy" alt="接收方已提交消息一，发送进程退出，本地回执仍为空。接收方按编号去重时，沿用发送编号返回原回执，换新编号会新增消息二。" src="https://img.zhengyua.cn/image20261220112820420.svg?image" /></a></p>
 <p>我用 Python 和两个独立的 SQLite 数据库模拟了一下。发送方的发件箱里只有一份确认过的早报，接收方每成功插入一行，就算收到一份。</p>
 <p>第一次执行时，刻意让发送进程在下面这个位置退出。</p>
 <div class="language-python highlight"><span class="filename">Python</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos="1 "></span></a><span class="n">receipt</span> <span class="o">=</span> <span class="n">deliver</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span>  <span class="c1"># 接收方已提交，回执只在当前进程里</span>
@@ -2207,7 +2207,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime">December 20, 2026 01:19:12</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime">December 20, 2026 11:30:13</span>
   </span>
 
     

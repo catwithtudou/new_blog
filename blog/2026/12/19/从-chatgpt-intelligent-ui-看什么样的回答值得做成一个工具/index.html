@@ -61,17 +61,17 @@
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/tippy.css">
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/shift-away.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/scale.css">
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/light.css">
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/material.css">
     
-      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/scale.css">
-    
-      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/core/core.css">
     
@@ -1875,7 +1875,7 @@
 </blockquote>
 <p>拿一组模拟的请求日志回放一下。昨天能拿到推荐结果的 10 万次请求里，有 680 次会改走兜底，占 <strong>0.68%</strong>。</p>
 <p>单看这个数，我觉得还好。再按新老用户拆开看一下呢？</p>
-<p><a href="https://img.zhengyua.cn/image20261220001404147.svg?image"><img loading="lazy" alt="新用户请求占原成功请求的 5%，却占新增兜底请求的 47.1%。新用户组内有 320 次请求受影响，老用户组内有 360 次。" src="https://img.zhengyua.cn/image20261220001404147.svg?image" /></a></p>
+<p><a href="https://img.zhengyua.cn/image20261220112820416.svg?image"><img loading="lazy" alt="新用户请求占原成功请求的 5%，却占新增兜底请求的 47.1%。新用户组内有 320 次请求受影响，老用户组内有 360 次。" src="https://img.zhengyua.cn/image20261220112820416.svg?image" /></a></p>
 <p>新用户的请求只占 5%，却占了新增兜底的将近一半。那老用户还等 400ms，单独给新用户多等 200ms，能少走多少次兜底？</p>
 <p>可以直接在下面试一下。先保持默认的 <strong>400ms</strong>，看一眼新用户那一行，再打开「给新用户多等 200ms」。</p>
 <iframe title="首页推荐超时试算，模拟数据" sandbox="allow-scripts" style="display:block;width:100%;height:462px;border:0;color-scheme:light dark" srcdoc="&lt;!doctype html&gt; &lt;html lang=&quot;zh-CN&quot;&gt; &lt;meta charset=&quot;utf-8&quot;&gt; &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt; &lt;style&gt; :root{color-scheme:light dark;--fg:#172d32;--sub:#526c70;--tone:#006e65;--bg:#f3f9f7;--line:#ccdfd9;--paper:#fff} @media(prefers-color-scheme:dark){:root{--fg:#e6efee;--sub:#abc7c4;--tone:#79dbc6;--bg:#162929;--line:#345251;--paper:#1c3334}} *{box-sizing:border-box} body{margin:0;color:var(--fg);background:transparent;font:14px/1.55 -apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,sans-serif;font-variant-numeric:tabular-nums} main{background:var(--bg);padding:19px 21px 16px;border:1px solid var(--line);border-radius:14px} header,.flex{display:flex;align-items:center;justify-content:space-between;gap:8px} header b{font-size:16px}small,header span{color:var(--sub);font-size:12px} .ctl{margin-top:16px} output{font-size:20px;letter-spacing:-.4px;color:var(--tone);font-weight:600} input{accent-color:var(--tone);cursor:pointer} input[type=range]{width:100%;height:24px;display:block;margin:0} label.check{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:42px} input[type=checkbox]{height:17px;width:17px;margin:0} table{width:100%;border-collapse:collapse;text-align:right;margin:4px 0 10px;white-space:nowrap} td,th{padding:8px 0;border-bottom:1px solid var(--line);font-weight:400} th{color:var(--sub);font-size:12px} tr&gt;*:first-child{text-align:left} td:last-child{font-weight:650}tbody tr:first-child td:last-child{color:var(--tone)} footer{font-size:13px;color:var(--sub)}footer strong{color:var(--tone)} button{cursor:pointer;border:1px solid var(--line);margin-top:12px;border-radius:8px;padding:9px 10px;width:100%;background:var(--paper);color:var(--tone);font-family:inherit;font-size:13px;font-weight:600;line-height:1.55} pre{font:12px/1.72 ui-monospace,monospace;color:var(--fg);margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap;min-height:141px} @media(max-width:350px){pre{font-size:10.6px}button{font-size:12px}header{flex-wrap:wrap}td,th{font-size:11.5px}} @media(max-width:460px){main{padding:13px 11px}body{font-size:13px} header b{font-size:14px} header span,th{font-size:11px} .ctl{margin-top:10px} td,th{padding:8px 0} } &lt;/style&gt; &lt;main&gt; &lt;header&gt;&lt;b&gt;首页推荐 · 超时试算&lt;/b&gt;&lt;span&gt;10 万次请求 / 模拟数据&lt;/span&gt;&lt;/header&gt; &lt;div class=&quot;flex ctl&quot;&gt;&lt;label for=&quot;delay&quot;&gt;默认等待上限&lt;/label&gt;&lt;output id=&quot;val&quot; for=&quot;delay&quot;&gt;400 ms&lt;/output&gt;&lt;/div&gt; &lt;input type=&quot;range&quot; min=&quot;200&quot; max=&quot;1000&quot; step=&quot;50&quot; value=&quot;400&quot; id=&quot;delay&quot;&gt; &lt;div class=&quot;flex&quot;&gt;&lt;small&gt;200 ms&lt;/small&gt;&lt;small&gt;1,000 ms&lt;/small&gt;&lt;/div&gt; &lt;label class=&quot;check&quot;&gt;&lt;input id=&quot;extra&quot; type=&quot;checkbox&quot;&gt;给新用户多等 200ms（上限 1 秒）&lt;/label&gt; &lt;table aria-live=&quot;polite&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;分组&lt;/th&gt;&lt;th&gt;上限&lt;/th&gt;&lt;th&gt;新增兜底 / 原成功&lt;/th&gt;&lt;th&gt;占比&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt; &lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt; &lt;pre id=&quot;payload&quot; hidden aria-live=&quot;polite&quot;&gt;&lt;/pre&gt; &lt;footer id=&quot;compare&quot; aria-live=&quot;polite&quot;&gt;&lt;/footer&gt; &lt;button id=&quot;ask&quot; type=&quot;button&quot; aria-controls=&quot;payload&quot; aria-expanded=&quot;false&quot;&gt;预览追问条件&lt;/button&gt; &lt;/main&gt; &lt;script&gt; const byId = id =&gt; document.getElementById(id); const recent = [1780,1190,830,530,320,189,112,68,40,28,20,14,10,7,4,2,0]; const regular = [5150,2520,1190,635,360,209,133,89,58,39,26,17,11,7,4,2,0]; const fmt = n =&gt; n.toLocaleString(&quot;en-US&quot;); function draw() { const ms = Number(byId(&quot;delay&quot;).value); const i = (ms - 200) / 50; const j = Math.min(i + (byId(&quot;extra&quot;).checked ? 4 : 0), 16); const n = recent[j], o = regular[i]; byId(&quot;val&quot;).textContent = fmt(ms) + &quot; ms&quot;; const rows = [[&quot;新用户&quot;,200+j*50,n,5000],[&quot;老用户&quot;,ms,o,95000],[&quot;整体&quot;,null,n+o,100000]]; byId(&quot;rows&quot;).innerHTML = rows.map(([name,limit,count,total])=&gt;{ const pct = 100*count/total; const display = pct &gt; 0 &amp;&amp; pct &lt; 0.01 ? &quot;&amp;lt;0.01&quot; : pct.toFixed(2); return &quot;&lt;tr&gt;&lt;td&gt;&quot;+name+&quot;&lt;/td&gt;&lt;td&gt;&quot;+(limit?fmt(limit)+&quot; ms&quot;:&quot;—&quot;)+&quot;&lt;/td&gt;&lt;td&gt;&quot;+fmt(count)+&quot; / &quot;+fmt(total)+&quot;&lt;/td&gt;&lt;td&gt;&quot;+display+&quot;%&lt;/td&gt;&lt;/tr&gt;&quot;; }).join(&quot;&quot;); const inspect = !byId(&quot;payload&quot;).hidden; byId(&quot;compare&quot;).innerHTML = inspect ? &quot;当前条件预览 · 不会向外发送数据&quot; : &quot;相比统一等待 &quot;+fmt(ms)+&quot; ms，新用户少走兜底 &lt;strong&gt;&quot;+fmt(recent[i]-n)+&quot; 次&lt;/strong&gt;&quot;; byId(&quot;payload&quot;).textContent=JSON.stringify({sample_id:&quot;home-feed-20261218-v1&quot;,cohort:&quot;new_user&quot;,timeout_ms:200+j*50,original_timeout_ms:1000},null,2); byId(&quot;ask&quot;).textContent=inspect?&quot;返回分组结果&quot;:n?&quot;预览追问条件 · 分析新用户这 &quot;+fmt(n)+&quot; 次&quot;:&quot;预览新用户筛选条件&quot;; } byId(&quot;ask&quot;).addEventListener(&quot;click&quot;,()=&gt;{ const panel = byId(&quot;payload&quot;); panel.hidden = !panel.hidden; document.querySelector(&quot;table&quot;).hidden = !panel.hidden; byId(&quot;ask&quot;).setAttribute(&quot;aria-expanded&quot;,String(!panel.hidden)); draw(); }); byId(&quot;delay&quot;).addEventListener(&quot;input&quot;,draw); byId(&quot;extra&quot;).addEventListener(&quot;change&quot;,draw); draw(); &lt;/script&gt; &lt;/html&gt; "></iframe>
@@ -1918,12 +1918,12 @@
 </table>
 <p>表里只列了三档。全部算下来，两个数组、34 个计数，再加上两组的请求总数，就够滑块和开关用了。开关叠加后的上限也封在 1 秒，因为这批样本里看不到原先等了 1 秒还没成功的请求。</p>
 <p>这里还有个容易忽略的地方。<strong>推荐接口少等了 200ms，首页就能提前 200ms 展示吗？</strong></p>
-<p><a href="https://img.zhengyua.cn/image20261220001417666.svg?image"><img loading="lazy" alt="调整前推荐请求耗时 600ms，调整后在 400ms 走兜底。另一个请求始终耗时 800ms，前后两次首屏都要等 800ms。" src="https://img.zhengyua.cn/image20261220001417666.svg?image" /></a></p>
+<p><a href="https://img.zhengyua.cn/image20261220112820417.svg?image"><img loading="lazy" alt="调整前推荐请求耗时 600ms，调整后在 400ms 走兜底。另一个请求始终耗时 800ms，前后两次首屏都要等 800ms。" src="https://img.zhengyua.cn/image20261220112820417.svg?image" /></a></p>
 <p>假设推荐和另一个接口并行请求，两个都有结果才能展示首屏。把耗时 600ms 的推荐请求截在 400ms，另一个接口依然要跑 800ms。对这次访问来说，首屏一点没快，个性化推荐倒是没了。</p>
 <p>所以试算器能算出每组有多少次请求会改走兜底。首屏到底能快多少，还得看推荐请求在不在加载的关键路径上。</p>
 <h3 id="22-追问剩下这-40-次为什么这么慢agent-知道是哪-40-次吗">2.2 追问「剩下这 40 次为什么这么慢」，Agent 知道是哪 40 次吗？<a class="headerlink" href="#22-追问剩下这-40-次为什么这么慢agent-知道是哪-40-次吗" title="Permanent link">&para;</a></h3>
 <p>我打开开关后，页面上新用户的超时时间已经变成了 600ms。模型能看到的上一条消息里，写的还是 400ms。按 400ms 去查，会多查出 280 次。</p>
-<p><a href="https://img.zhengyua.cn/image20261220001417667.svg?image"><img loading="lazy" alt="查询工具固定原本成功的 10 万次请求，传给页面两组计数和总数。页面本地试算，追问时将样本编号、新用户和实际的 600ms 上限一并传回，按权限查询明细。" src="https://img.zhengyua.cn/image20261220001417667.svg?image" /></a></p>
+<p><a href="https://img.zhengyua.cn/image20261220112820418.svg?image"><img loading="lazy" alt="查询工具固定原本成功的 10 万次请求，传给页面两组计数和总数。页面本地试算，追问时将样本编号、新用户和实际的 600ms 上限一并传回，按权限查询明细。" src="https://img.zhengyua.cn/image20261220112820418.svg?image" /></a></p>
 <p>我会在用户发起追问时，把当时生效的条件一起带回去。上面的试算器用新用户这一行做了个本地演示。保持默认的 400ms，打开开关，点「预览追问条件」，就能看到下面这几个字段。</p>
 <div class="language-json highlight"><span class="filename">JSON</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos="1 "></span></a><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">  </span><span class="nt">"sample_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"home-feed-20261218-v1"</span><span class="p">,</span>
@@ -1948,7 +1948,7 @@
 <a id="__codelineno-1-9" name="__codelineno-1-9"></a><a href="#__codelineno-1-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">  </span><span class="p">]</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10"></a><a href="#__codelineno-1-10"><span class="linenos" data-linenos="10 "></span></a><span class="p">}</span>
 </code></pre></div>
-<p><a href="https://img.zhengyua.cn/image20261220010236368.svg?image"><img loading="lazy" alt="服务端先返回带 view_id、revision 和 sample_id 的页面描述。UI Runtime 负责隔离执行和状态合并，服务端负责鉴权、数据查询和写操作。" src="https://img.zhengyua.cn/image20261220010236368.svg?image" /></a></p>
+<p><a href="https://img.zhengyua.cn/image20261220112820419.svg?image"><img loading="lazy" alt="服务端先返回带 view_id、revision 和 sample_id 的页面描述。UI Runtime 负责隔离执行和状态合并，服务端负责鉴权、数据查询和写操作。" src="https://img.zhengyua.cn/image20261220112820419.svg?image" /></a></p>
 <p>这里要把两类交互分开。拖动滑块、打开「给新用户多等 200ms」这类操作，可以直接用已经下发的 34 个计数在客户端重算，不需要再调模型，也不需要回服务端。只有切换分组、下钻具体请求或保存线上配置时，才需要发事件。</p>
 <div class="language-json highlight"><span class="filename">JSON</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="p">{</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">  </span><span class="nt">"view_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"view_20261219_a8f2"</span><span class="p">,</span>
@@ -1987,7 +1987,7 @@
 <p>组件本身还带有默认的间距、样式和行为。一个很直接的收益是，<strong>模型少写的那几行样式，也就是用户不用等的那一段生成时间。</strong></p>
 <h3 id="32-我刚打开的开关怎么又关了">3.2 我刚打开的开关，怎么又关了？<a class="headerlink" href="#32-我刚打开的开关怎么又关了" title="Permanent link">&para;</a></h3>
 <p>假设模型还在继续输出分析，我已经把「给新用户多等 200ms」打开了。要是每收到一版程序就重新初始化，等分析写完，这个开关又会回到关闭状态。</p>
-<p><a href="https://img.zhengyua.cn/image20261220001417668.svg?image"><img loading="lazy" alt="服务端增量编译模型输出，客户端先渲染控件，用户将开关打开。后续的分析到达时，保留同一控件的状态，新用户上限仍为 600ms。" src="https://img.zhengyua.cn/image20261220001417668.svg?image" /></a></p>
+<p><a href="https://img.zhengyua.cn/image20261220112820421.svg?image"><img loading="lazy" alt="服务端增量编译模型输出，客户端先渲染控件，用户将开关打开。后续的分析到达时，保留同一控件的状态，新用户上限仍为 600ms。" src="https://img.zhengyua.cn/image20261220112820421.svg?image" /></a></p>
 <p>ChatGPT 在客户端的隔离环境中运行服务端编译出来的 JavaScript。随着程序更新，运行时会识别哪些组件还是之前的组件，保留它们的状态，再把需要更新的部分交给各端渲染。移动端最终展示的是原生视图。</p>
 <p>这套机制还会影响只需要文字回答的请求。按 OpenAI 披露的压测数据，早期启用整套机制后，他们测试的各种负载下，服务端 CPU 用量都翻了一倍多。经过优化，到发布时，额外开销降到了百分之几。</p>
 <h2 id="4-如果是自己做-agent要不要也写一套编译器">4. 如果是自己做 Agent，要不要也写一套编译器？<a class="headerlink" href="#4-如果是自己做-agent要不要也写一套编译器" title="Permanent link">&para;</a></h2>
@@ -2048,7 +2048,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime">December 20, 2026 01:19:12</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime">December 20, 2026 11:30:13</span>
   </span>
 
     
